@@ -17,7 +17,7 @@ from ..replay import ReplayError, ReplayPlayer, list_replays, load_replay
 from ..session import RaceSession
 from ..settings import SPEEDS, write_atomic
 from ..sim.engine import Race
-from ..sim.loader import build_track, load_grid, track_specs, user_dir
+from ..sim.loader import build_track, builtin_grid, track_specs, user_dir
 from ..sim.models import fmt_time
 from ..sim.track import Track
 from ..sim.trackgen import STYLES, GenerationError, generate_track, to_toml
@@ -74,7 +74,7 @@ class ChallengeMenu(PitWallScreen):
         text = Text(style=p.fg)
         text.append(f"{c.brief}\n")
         text.append(f"{c.objective()}\n", style=p.accent)
-        text.append(f"{load_grid().team(c.team).name}, {c.laps} laps", style=p.dim)
+        text.append(f"{builtin_grid().team(c.team).name}, {c.laps} laps", style=p.dim)
         self.query_one("#detail", Static).update(text)
 
     def on_option_list_option_selected(self, event: OptionList.OptionSelected) -> None:

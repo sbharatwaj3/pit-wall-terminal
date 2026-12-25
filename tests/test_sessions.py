@@ -78,6 +78,18 @@ def test_qualifying_is_repeatable(entries):
     assert quali(entries, 5).run_all() != quali(entries, 6).run_all()
 
 
+def test_sharp_rivals_go_early_when_rain_is_coming(entries):
+    from pitwall.sim.weather import Front
+
+    def early(difficulty):
+        q = quali(entries, 4)
+        q.difficulty = difficulty
+        q.weather.fronts = [Front(400, 2000, 0.6, (0.0, 0.0, 0.0))]
+        return sum(q._ai_call().release is Release.EARLY for _ in range(200))
+
+    assert early(1.0) == 200 > early(0.2) + 50
+
+
 def test_fast_cars_qualify_well_on_average(entries):
     grids = [quali(entries, s).run_all() for s in range(40)]
     average = [statistics.mean(g.index(i) for g in grids) for i in range(20)]

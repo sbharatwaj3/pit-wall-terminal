@@ -102,20 +102,6 @@ class Weather:
             points.append(ForecastPoint(float(minutes), chance, sum(wet) / len(wet) if wet else 0.0))
         return points
 
-    def expected_water(self, minutes: float, precise: bool = False) -> float:
-        """Crude projection of line wetness ``minutes`` ahead, using only the forecast."""
-        water = self.mean_water()
-        points = self.forecast(precise)
-        t = 0.0
-        while t < minutes:
-            point = points[min(len(points) - 1, int(t // 5))]
-            rain = point.chance * point.intensity
-            water = min(
-                1.0, max(0.0, water + 60.0 * (0.0055 * rain * (1.05 - water)) - 60.0 * 0.0011 * (1 - min(1, rain * 2)))
-            )
-            t += 1.0
-        return water
-
 
 PRESETS = ("random", "dry", "light_rain", "storm", "drying", "changeable")
 

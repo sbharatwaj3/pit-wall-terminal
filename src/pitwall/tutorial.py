@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 from .session import RaceView
 from .sim.fuel import EngineMode, FuelMode
-from .sim.loader import load_grid, track_specs
+from .sim.loader import builtin_grid, track_specs
 from .sim.models import EventKind, Flag, Instruction, RaceConfig, default_entries
 
 TEAM = "halcyon"
@@ -99,7 +99,7 @@ class TutorialCoach:
 
 def tutorial_config() -> RaceConfig:
     """A short, dry, incident-free race."""
-    entries = default_entries(load_grid())
+    entries = default_entries(builtin_grid())
     return RaceConfig(
         track=track_specs(include_user=False)["meridian_park"],
         entries=entries,

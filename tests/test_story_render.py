@@ -293,6 +293,14 @@ def test_predictor_wants_rain_tyres_in_the_rain():
     assert options["Box now"].mean <= options["Stay out"].mean
 
 
+def test_predictor_knows_the_price_of_breaking_the_compound_rule():
+    race = Race(make_config("port_caldera", seed=8, laps=30, controlled=[6], incidents=0))
+    race.run_until(race.track.base_lap * 17)
+    assert not race.cars[6].stops
+    options = {f.label: f.mean for f in predict(snapshot(race), 6)}
+    assert min(options["1 stop"], options["Box now"]) < options["Stay out"]
+
+
 def test_predictor_ends_quietly(full_race):
     assert predict(snapshot(full_race), 0) == []
 

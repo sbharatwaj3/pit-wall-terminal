@@ -172,6 +172,9 @@ class Qualifying:
 
     def _ai_call(self) -> QualiCall:
         r = self.rng.random()
+        rain = [self.weather.rain(self.round * 1200.0 + m * 60.0, 1) for m in (2, 14)]
+        if rain[0] < 0.02 < rain[1] and self.rng.random() < self.difficulty:
+            return QualiCall(Release.EARLY, Risk.NORMAL, Compound.SOFT)  # sharp teams beat the rain
         release = Release.LATE if r < 0.5 else Release.MIDDLE if r < 0.85 else Release.EARLY
         risk = Risk.ALL_IN if self.round == 2 and self.rng.random() < 0.5 else Risk.NORMAL
         return QualiCall(release, risk, Compound.SOFT)

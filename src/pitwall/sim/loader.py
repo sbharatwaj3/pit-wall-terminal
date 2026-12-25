@@ -76,6 +76,11 @@ def _grid(path: Path) -> GridSpec:
     return parse_grid(path)
 
 
+def builtin_grid() -> GridSpec:
+    """The shipped grid. Challenges and the tutorial are designed around it."""
+    return _grid(DATA_DIR / "grid.toml")
+
+
 def load_grid() -> GridSpec:
     """The team/driver grid. A ``grid.toml`` in the user folder replaces the built-in one."""
     custom = user_dir() / "grid.toml"

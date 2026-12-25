@@ -15,7 +15,7 @@ from textual.containers import Vertical, VerticalScroll
 from textual.message import Message
 from textual.screen import ModalScreen, Screen
 from textual.widget import Widget
-from textual.widgets import Footer, Static
+from textual.widgets import Static
 
 from ..settings import Settings
 from .palette import Palette
@@ -213,19 +213,3 @@ class Confirm(ModalScreen[bool]):
 
     def action_answer(self, value: bool) -> None:
         self.dismiss(value)
-
-
-class TextPage(PitWallScreen):
-    """Title, one scrolling sheet, footer. Good enough for most read-only screens."""
-
-    BINDINGS = [Binding("escape,q", "app.pop_screen", "Back")]
-
-    def __init__(self, title: str, draw: Callable[[int], Text]) -> None:
-        super().__init__()
-        self.page_title = title
-        self.draw = draw
-
-    def compose(self) -> ComposeResult:
-        yield TitleBar(self.page_title)
-        yield Sheet(self.draw, id="sheet")
-        yield Footer()

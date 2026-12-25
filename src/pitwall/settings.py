@@ -25,10 +25,6 @@ class Settings(BaseModel):
     slow_on_events: bool = True  # drop to 1x when something big happens to you
     race_length: int = Field(default=50, ge=10, le=100)  # percent of full distance, career races
 
-    @property
-    def ai_skill(self) -> float:
-        return DIFFICULTIES[self.difficulty]
-
     def temp(self, celsius: float) -> str:
         if self.units == "imperial":
             return f"{celsius * 9 / 5 + 32:.0f}°F"

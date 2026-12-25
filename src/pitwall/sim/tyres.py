@@ -79,10 +79,6 @@ class TyreSet:
         return SPECS[self.compound]
 
     @property
-    def life_left(self) -> float:
-        return max(0.0, 1.0 - self.wear)
-
-    @property
     def past_cliff(self) -> bool:
         return self.wear > CLIFF
 

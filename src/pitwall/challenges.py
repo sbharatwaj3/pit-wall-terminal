@@ -13,7 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .session import RaceView
 from .settings import write_atomic
 from .sim.engine import Race
-from .sim.loader import DATA_DIR, load_grid, track_specs, user_dir
+from .sim.loader import DATA_DIR, builtin_grid, track_specs, user_dir
 from .sim.models import FrontSpec, RaceConfig, default_entries
 from .sim.tyres import Compound
 
@@ -57,7 +57,7 @@ def load_challenges() -> tuple[Challenge, ...]:
 def challenge_config(c: Challenge) -> RaceConfig:
     """A race already in motion: the grid order, gaps, tyres and fuel come from the scenario."""
     rng = random.Random(c.seed)
-    entries = default_entries(load_grid())
+    entries = default_entries(builtin_grid())
     mine = [e for e in entries if e.team_id == c.team]
     order = [e for e in entries if e.team_id != c.team]
     for position, e in sorted(zip(c.positions, mine, strict=True), key=lambda pair: pair[0]):

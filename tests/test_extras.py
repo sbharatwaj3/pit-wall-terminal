@@ -17,7 +17,7 @@ from pitwall.challenges import (
     store_medal,
 )
 from pitwall.sim.engine import Race
-from pitwall.sim.loader import track_specs, user_dir
+from pitwall.sim.loader import load_grid, track_specs, user_dir
 from pitwall.sim.models import CommandKind, Decision
 from pitwall.sim.specs import TrackSpec
 from pitwall.sim.track import Track
@@ -93,6 +93,17 @@ def test_gold_is_possible(key):
             script.append(Decision(int((lap + n) * ticks) + 1, car, CommandKind.PIT, compound))
     medal, place = judge(c, Race(config, script).run())
     assert medal == "gold", f"finished P{place}"
+
+
+def test_challenges_ignore_a_custom_grid():
+    from pitwall.sim.loader import DATA_DIR
+
+    text = (DATA_DIR / "grid.toml").read_text().replace('"solenne"', '"renamed"')
+    user_dir().mkdir(parents=True)
+    (user_dir() / "grid.toml").write_text(text)
+    assert load_grid().team("renamed")
+    assert len(challenge_config(CHALLENGES["dark_clouds"]).controlled) == 2
+    assert len(tutorial_config().controlled) == 2
 
 
 def test_medals_only_improve():

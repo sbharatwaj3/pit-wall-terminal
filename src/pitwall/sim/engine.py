@@ -18,7 +18,7 @@ from typing import Any
 
 from . import fuel as fuel_model
 from . import pace
-from .fuel import DEPLOY, DEPLOY_GAIN, ENGINE, FUEL, HARVEST, SECONDS_PER_KG, EngineMode, FuelMode
+from .fuel import DEPLOY, DEPLOY_GAIN, ENGINE, FUEL, HARVEST, EngineMode, FuelMode, segment_burn, weight_loss
 from .loader import build_track
 from .models import (
     Car,
@@ -318,7 +318,7 @@ class Race:
 
         if racing:
             load = 1.0
-            loss = tyre.pace_loss() + SECONDS_PER_KG * car.fuel + engine.pace + fuel_mode.pace + car.damage
+            loss = tyre.pace_loss() + weight_loss(car.fuel) + engine.pace + fuel_mode.pace + car.damage
             loss += car.lap_noise
             if car.fuel < 0.0:
                 loss += fuel_model.VAPOUR_LOSS
@@ -369,7 +369,7 @@ class Race:
         length = self.track.spec.length_km
         abrasion = self.track.spec.abrasion * car.management
         tyre.run(share, length * share, load, abrasion, self.weather.track_temp, water)
-        car.fuel -= fuel_model.KG_PER_KM * length * share * engine.burn * fuel_mode.burn * (1.0 if racing else 0.55)
+        car.fuel -= segment_burn(length, share, car.engine, car.fuel_mode, 1.0 if racing else 0.55)
         self.rubber += share if water < 0.08 else -share * 0.4 * min(1.0, self.rubber / 50.0)
 
         car.seg = k

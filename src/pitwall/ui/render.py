@@ -15,7 +15,7 @@ from ..sim.fuel import EngineMode, FuelMode
 from ..sim.models import Car, Flag, Instruction, Status, fmt_time
 from ..sim.predictor import Forecast
 from ..sim.track import SAMPLES, Track, in_zone
-from ..sim.tyres import CLIFF, SPECS, Compound
+from ..sim.tyres import CLIFF, SPECS
 from ..story import Message
 from .palette import Palette
 
@@ -376,8 +376,11 @@ def driver_panel(
         if not race.two_compounds:
             text = "Rule: any tyres allowed in this race"
         lines.append(Text(f" {text}", style=p.warn if need else p.good))
-    if height >= 9 and plan:
-        lines.append(Text(f" Plan: {plan}", style=p.accent))
+    if height >= 9:
+        lines.append(Text(f" Plan: {plan}" if plan else "", style=p.accent))
+        if car.last_sectors:
+            marks = "  ".join(f"S{i + 1} {t:.1f}" for i, t in enumerate(car.last_sectors))
+            lines.append(Text(f" Last lap: {marks}", style=p.dim))
     return _stack(lines, width, height)
 
 
@@ -494,7 +497,7 @@ def weather_panel(race: Race, p: Palette, s: Settings, width: int, height: int) 
     return _stack(lines, width, height)
 
 
-def ticker(messages: list[Message], p: Palette, width: int, offset: float = 0.0) -> Text:
+def ticker(messages: list[Message], p: Palette, width: int) -> Text:
     """Commentary line: newest first, older ones trailing off to the right."""
     out = Text(style=f"{p.fg} on {p.panel}", no_wrap=True)
     out.append(" LIVE ", style=f"bold {p.bg} on {p.bad if p.dark else p.accent}")
@@ -505,7 +508,3 @@ def ticker(messages: list[Message], p: Palette, width: int, offset: float = 0.0)
     out.truncate(width, overflow="ellipsis")
     out.append(" " * max(0, width - out.cell_len))
     return out
-
-
-def tyre_chip(compound: Compound, p: Palette) -> Text:
-    return Text(f" {SPECS[compound].letter} ", style=f"bold {p.bg} on {p.tyre(compound)}")

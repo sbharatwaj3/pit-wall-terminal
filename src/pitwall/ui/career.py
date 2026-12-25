@@ -882,7 +882,8 @@ class WinterMarket(ListScreen):
         text = Text(style=p.fg)
         text.append(f"{d.name}", style=f"bold {p.accent}")
         text.append(f"  consistency {d.consistency:.0f}  tyres {d.tyre_management:.0f}  wet {d.wet_skill:.0f}")
-        text.append(f"  racecraft {d.racecraft:.0f}\n")
+        text.append(f"  racecraft {d.racecraft:.0f}")
+        text.append(f"  {d.wins} wins, {d.titles} titles\n" if d.wins else "\n")
         if d.team == c.team:
             text.append(f"Under contract for {d.contract} more season(s) at {money(d.salary)}. R releases.\n")
         else:

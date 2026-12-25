@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sqlite3
 from collections.abc import Callable
 from datetime import datetime
 
@@ -79,5 +80,5 @@ class PitWallApp(App[None]):
             save_replay(race)
             with StatsDB() as db:
                 db.add_race(race, mode, datetime.now())
-        except OSError as exc:
+        except (OSError, sqlite3.Error) as exc:
             self.notify(f"Race not recorded: {exc}", severity="error")

@@ -14,7 +14,7 @@ from numpy.typing import NDArray
 
 from .engine import Race
 from .models import Status
-from .strategy import SC_PIT_FACTOR, Plan, StrategyModel
+from .strategy import SC_PIT_FACTOR, TWO_COMPOUND_PENALTY, Plan, StrategyModel
 from .track import N_SEGS
 from .tyres import DRY, Compound, TyreSet, ideal_compound, stint_losses, water_loss
 
@@ -155,7 +155,7 @@ def _lap_losses(
 
 
 def _simulate(
-    snap: Snapshot, target: int, stops: list[tuple[int, Compound]], sims: int, hold: int = 0
+    snap: Snapshot, target: int, stops: list[tuple[int, Compound]], sims: int, hold: int = 0, extra: float = 0.0
 ) -> NDArray[np.int64]:
     """Finishing positions (one per simulation) of the target car."""
     n = snap.laps_left
@@ -215,6 +215,7 @@ def _simulate(
         total[rows, order] = t
         order = np.argsort(total, axis=1)
     total = total + np.array([c.penalty for c in snap.cars])
+    total[:, me] += extra
     return np.asarray((total < total[:, me : me + 1]).sum(axis=1) + 1, dtype=np.int64)
 
 
@@ -254,10 +255,10 @@ def predict(snap: Snapshot, target: int, sims: int = 160) -> list[Forecast]:
     out = []
     for label, plan in candidate_plans(snap, target):
         hold = STAY_OUT_LAPS if label == "Stay out" and not dry_race else 0
-        pos = _simulate(snap, target, list(plan.stops), sims, hold)
         compounds = {c for c in car.used if c.is_dry} | {c for _, c in plan.stops}
-        if snap.model.two_compounds and dry_race and len(compounds) < 2 and all(c.is_dry for c in car.used):
-            pos = np.minimum(len(snap.cars), pos + 6)  # the one-compound penalty costs about this much
+        illegal = len(compounds) < 2 and all(c.is_dry for c in car.used)
+        extra = TWO_COMPOUND_PENALTY if snap.model.two_compounds and dry_race and illegal else 0.0
+        pos = _simulate(snap, target, list(plan.stops), sims, hold, extra)
         total = len(snap.cars) + snap.retired
         hist = np.bincount(pos, minlength=total + 1)[1:] / sims
         out.append(
