@@ -67,3 +67,4 @@ QualifyingScreen #facts { margin-top: 1; }
 #circuit-list { width: 32; }
 #sample { height: 3; margin: 1 1; }
 #page-tabs { height: 1; }
+SeasonMenu #blurb { height: 1; padding: 0 1; color: $foreground 60%; }

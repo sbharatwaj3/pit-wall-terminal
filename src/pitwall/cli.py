@@ -23,6 +23,9 @@ def _parser() -> argparse.ArgumentParser:
     gen.add_argument("--seed", type=int, default=1)
     gen.add_argument("--style")
     sub.add_parser("check", help="validate your custom tracks and grid")
+    from .f1.commands import add_parsers
+
+    add_parsers(sub)
     return parser
 
 
@@ -111,6 +114,10 @@ def main(argv: list[str] | None = None) -> int:
         return _generate(args)
     if args.command == "check":
         return _check()
+    if args.command:
+        from .f1.commands import run as run_f1
+
+        return run_f1(args)
     from .ui.app import PitWallApp
 
     PitWallApp().run()

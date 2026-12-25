@@ -144,6 +144,8 @@ class Entry(BaseModel):
     wear: float = 0.0  # starting tyre wear (challenges start mid-race)
     gap: float | None = None  # seconds behind the leader at the start; None = standing grid
     fuel_factor: float = 1.0
+    dnf_risk: float | None = Field(default=None, ge=0, le=0.95)  # overrides reliability: chance to retire
+    form_noise: float | None = Field(default=None, ge=0)  # s/lap, overrides how much a driver's day varies
 
     @classmethod
     def build(cls, driver: DriverSpec, team: TeamSpec, **extra: Any) -> Entry:
@@ -182,6 +184,8 @@ class RaceConfig(BaseModel):
     dt: float = Field(default=0.25, gt=0, le=5)
     incidents: float = Field(default=1.0, ge=0, le=5)  # incident frequency multiplier
     title: str = ""
+    points: list[float] | None = None  # scoring table; None = the Meridian Open Series table
+    fastest_lap_points: float = 1.0
 
     @model_validator(mode="after")
     def _check(self) -> RaceConfig:

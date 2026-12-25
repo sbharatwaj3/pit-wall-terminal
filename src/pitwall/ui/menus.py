@@ -29,6 +29,7 @@ LOGO = """\
 Meridian Open Series"""
 
 MENU: list[tuple[str, str, str]] = [
+    ("season", "Season Sim (F1)", "Real grids and circuits: replay any season since 2011 or project the next one."),
     ("quick", "Quick Race", "Pick a circuit, a team and the weather, then go racing."),
     ("career", "Career", "Run a team through 12-race seasons: money, upgrades, drivers, glory."),
     ("challenge", "Challenges", "Ten awkward situations. Find the way out from the pit wall."),
@@ -101,6 +102,10 @@ class MainMenu(PitWallScreen):
             app.show_help("race")
         elif key == "quick":
             app.push_screen(QuickRace())
+        elif key == "season":
+            from .season import SeasonMenu
+
+            app.push_screen(SeasonMenu())
         elif key == "career":
             from .career import CareerMenu
 

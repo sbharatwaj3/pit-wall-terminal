@@ -36,7 +36,7 @@ from .models import (
     fmt_time,
 )
 from .overtake import ASSIST_GAP, MIN_GAP, contact_probability, pass_probability
-from .scoring import points_for
+from .scoring import POINTS, points_for
 from .strategy import TWO_COMPOUND_PENALTY, Strategist, StrategyModel
 from .track import N_SEGS, Segment, Track
 from .tyres import DEAD, Compound, TyreSet, water_loss
@@ -51,6 +51,10 @@ PIT_ENTRY_SHARE = 0.38
 WARNINGS_PER_PENALTY = 3
 FORECAST_COOLDOWN = 60.0
 RED_FLAG_WAIT = 45.0
+# With an explicit retirement risk: hazard shares, corrected for engine modes and for the fact that
+# only a third of driver errors end a race. Fitted by simulation (see f1/bridge.py).
+DNF_MECHANICAL = 0.44
+DNF_ACCIDENT = 1.00
 
 
 class Race:
@@ -121,10 +125,18 @@ class Race:
         compound = e.compound or self.strategists[index].choose_start(self)
         inconsistent = (100.0 - e.consistency) / 100.0
         form = rng.gauss(0.0, 0.10 + 0.30 * inconsistent)  # how today is going
+        if e.form_noise is not None:
+            form *= e.form_noise / (0.10 + 0.30 * inconsistent)
         driver = pace.driver_loss(e.pace) + form - e.setup
         static = [seg.share * (driver + pace.car_loss(seg, e.power, e.aero)) for seg in self.track.segments]
         # shorter races are riskier per lap, so that they are not free of drama
         scale = cfg.incidents * math.sqrt(60.0 / cfg.laps)
+        h_mech = scale * (0.010 + 0.0030 * (100.0 - e.reliability)) / 60.0
+        h_error = scale * 0.0011 * (0.45 + 2.2 * inconsistent) * (0.6 + e.aggression / 160.0)
+        if e.dnf_risk is not None:  # share the requested risk between the machine and the wall
+            hazard = -math.log(1.0 - e.dnf_risk)
+            h_mech = cfg.incidents * hazard * DNF_MECHANICAL / cfg.laps
+            h_error = cfg.incidents * hazard * DNF_ACCIDENT / (cfg.laps + 6.0)
         tyre = TyreSet(compound, wear=e.wear)
         if e.gap is not None:
             tyre.temp = 90.0 if compound.is_dry else 65.0
@@ -138,8 +150,8 @@ class Race:
             static=static,
             noise=0.10 + 0.55 * inconsistent,
             management=1.22 - 0.0026 * e.tyre_management + 0.0006 * (e.aggression - 60.0),
-            h_mech=scale * (0.010 + 0.0030 * (100.0 - e.reliability)) / 60.0,
-            h_error=scale * 0.0011 * (0.45 + 2.2 * inconsistent) * (0.6 + e.aggression / 160.0),
+            h_mech=h_mech,
+            h_error=h_error,
             h_limits=cfg.incidents * 0.020 * (0.3 + 2.0 * inconsistent) * (e.aggression / 65.0),
             used={compound},
         )
@@ -891,7 +903,13 @@ class Race:
                     best_lap=c.best_lap if c.lap_times else None,
                     stops=len([s for s in c.stops if s.stationary > 0]),
                     status="Finished" if classified else c.out_reason,
-                    points=points_for(pos, classified, fastest_car == c.index),
+                    points=points_for(
+                        pos,
+                        classified,
+                        fastest_car == c.index,
+                        self.config.points if self.config.points is not None else POINTS,
+                        self.config.fastest_lap_points,
+                    ),
                 )
             )
         return rows

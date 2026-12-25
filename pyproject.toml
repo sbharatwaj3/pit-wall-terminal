@@ -4,13 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pitwall"
-version = "1.0.0"
-description = "Pit Wall: a full-screen terminal motorsport strategy game"
+version = "2.0.0"
+description = "Pit Wall: Season Sim, a terminal motorsport strategy game and F1 season simulator"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["textual>=1.0", "rich>=13.7", "pydantic>=2.6", "numpy>=1.26"]
 
 [project.optional-dependencies]
+ml = ["torch>=2.2", "lightgbm>=4.3"]
+timing = ["fastf1>=3.4"]
 dev = ["pytest>=8", "pytest-asyncio>=0.23", "pytest-xdist>=3.5", "hypothesis>=6.100", "ruff>=0.5", "mypy>=1.10"]
 
 [project.scripts]
@@ -20,7 +22,7 @@ pitwall = "pitwall.cli:run"
 where = ["src"]
 
 [tool.setuptools.package-data]
-pitwall = ["data/*.toml", "data/tracks/*.toml", "ui/*.tcss", "py.typed"]
+pitwall = ["data/*.toml", "data/tracks/*.toml", "data/f1/*", "ui/*.tcss", "py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -43,5 +45,14 @@ plugins = ["pydantic.mypy"]
 warn_unused_ignores = true
 
 [[tool.mypy.overrides]]
-module = ["pitwall.sim.*", "pitwall.career.*", "pitwall.stats.*"]
+module = ["pitwall.sim.*", "pitwall.career.*", "pitwall.stats.*", "pitwall.f1.*"]
 strict = true
+
+[[tool.mypy.overrides]]
+module = ["pitwall.f1.train", "pitwall.f1.backtest"]
+disallow_untyped_calls = false  # torch is only partly annotated
+disallow_any_generics = false
+
+[[tool.mypy.overrides]]
+module = ["lightgbm.*", "fastf1.*", "pandas.*"]
+ignore_missing_imports = true

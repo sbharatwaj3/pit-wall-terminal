@@ -1,0 +1,183 @@
+# Fixed circuit traits, by Jolpica circuit id. Everything that changes over time
+# (overtaking, attrition, wet and safety-car rates) is measured from past races instead.
+
+[albert_park]
+length_km = 5.28
+corners = 14
+street = true
+
+[bahrain]
+length_km = 5.41
+corners = 15
+street = false
+
+[shanghai]
+length_km = 5.45
+corners = 16
+street = false
+
+[catalunya]
+length_km = 4.66
+corners = 14
+street = false
+
+[monaco]
+length_km = 3.34
+corners = 19
+street = true
+
+[villeneuve]
+length_km = 4.36
+corners = 14
+street = true
+
+[silverstone]
+length_km = 5.89
+corners = 18
+street = false
+
+[hockenheimring]
+length_km = 4.57
+corners = 17
+street = false
+
+[hungaroring]
+length_km = 4.38
+corners = 14
+street = false
+
+[spa]
+length_km = 7.00
+corners = 19
+street = false
+
+[monza]
+length_km = 5.79
+corners = 11
+street = false
+
+[marina_bay]
+length_km = 4.94
+corners = 19
+street = true
+
+[suzuka]
+length_km = 5.81
+corners = 18
+street = false
+
+[yeongam]
+length_km = 5.62
+corners = 18
+street = false
+
+[interlagos]
+length_km = 4.31
+corners = 15
+street = false
+
+[yas_marina]
+length_km = 5.28
+corners = 16
+street = false
+
+[istanbul]
+length_km = 5.34
+corners = 14
+street = false
+
+[valencia]
+length_km = 5.42
+corners = 25
+street = true
+
+[nurburgring]
+length_km = 5.15
+corners = 15
+street = false
+
+[sepang]
+length_km = 5.54
+corners = 15
+street = false
+
+[buddh]
+length_km = 5.13
+corners = 16
+street = false
+
+[americas]
+length_km = 5.51
+corners = 20
+street = false
+
+[red_bull_ring]
+length_km = 4.32
+corners = 10
+street = false
+
+[sochi]
+length_km = 5.85
+corners = 18
+street = true
+
+[rodriguez]
+length_km = 4.30
+corners = 17
+street = false
+
+[baku]
+length_km = 6.00
+corners = 20
+street = true
+
+[ricard]
+length_km = 5.84
+corners = 15
+street = false
+
+[mugello]
+length_km = 5.25
+corners = 15
+street = false
+
+[portimao]
+length_km = 4.65
+corners = 15
+street = false
+
+[imola]
+length_km = 4.91
+corners = 19
+street = false
+
+[losail]
+length_km = 5.42
+corners = 16
+street = false
+
+[jeddah]
+length_km = 6.17
+corners = 27
+street = true
+
+[zandvoort]
+length_km = 4.26
+corners = 14
+street = false
+
+[miami]
+length_km = 5.41
+corners = 19
+street = true
+
+[vegas]
+length_km = 6.20
+corners = 17
+street = true
+
+[madring]
+length_km = 5.47
+corners = 22
+street = true
+

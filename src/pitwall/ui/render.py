@@ -123,7 +123,11 @@ def tower(race: Race, p: Palette, width: int, height: int, mine: dict[int, str],
     out.append(fit(head, width) + "\n", style=f"bold {p.dim} on {p.panel}")
     leader_lap = race.cars[race.ranking()[0]].lap
     fastest = race.fastest[1] if race.fastest else None
-    for pos, (i, gap, interval) in enumerate(race.gaps()[: height - 1], 1):
+    rows = list(enumerate(race.gaps(), 1))
+    if len(rows) > height - 1 > 0:  # not enough room: never hide the player's own cars
+        spare = [r for r in rows[height - 1 :] if r[1][0] in mine]
+        rows = rows[: height - 1 - len(spare)] + spare
+    for pos, (i, gap, interval) in rows:
         car = race.cars[i]
         base = f"{p.fg} on {p.select}" if i in mine else p.fg
         out_of_race = car.status is Status.OUT

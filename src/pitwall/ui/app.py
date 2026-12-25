@@ -23,8 +23,9 @@ class PitWallApp(App[None]):
     ENABLE_COMMAND_PALETTE = False
     BINDINGS = [Binding("ctrl+q", "quit", "Quit", show=False, priority=True)]
 
-    def __init__(self, settings: Settings | None = None) -> None:
+    def __init__(self, settings: Settings | None = None, start: str = "") -> None:
         super().__init__()
+        self.start = start
         self.settings = settings or load_settings()
         for palette in PALETTES.values():
             self.register_theme(palette.theme())
@@ -47,7 +48,10 @@ class PitWallApp(App[None]):
     def on_mount(self) -> None:
         from .menus import MainMenu
 
-        self.push_screen(MainMenu())
+        menu = MainMenu()
+        self.push_screen(menu)
+        if self.start:
+            self.call_after_refresh(menu.open, self.start)
 
     # -- navigation helpers -------------------------------------------------------------------
     def confirm(self, text: str, yes: Callable[[], object]) -> None:
@@ -72,12 +76,14 @@ class PitWallApp(App[None]):
 
         self.push_screen(ReportScreen(race, mine, after))
 
-    def record_race(self, race: Race, mode: str) -> None:
-        """Save the replay and add the result to the statistics database."""
+    def record_race(self, race: Race, mode: str, stats: bool = True) -> None:
+        """Save the replay and, unless told otherwise, add the result to the statistics database."""
         from ..stats.db import StatsDB
 
         try:
             save_replay(race)
+            if not stats:
+                return
             with StatsDB() as db:
                 db.add_race(race, mode, datetime.now())
         except (OSError, sqlite3.Error) as exc:

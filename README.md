@@ -1,9 +1,15 @@
-# Pit Wall
+# Pit Wall: Season Sim
 
-A full-screen motorsport strategy game for the terminal. You are not the driver. You are the
-person on the pit wall who decides when to stop, which tyres to fit, when to push and when to
-pray for rain. Everything in it is invented: the Meridian Open Series, its 10 teams, 20 drivers,
-12 circuits and every sponsor.
+A full-screen motorsport strategy game for the terminal, in two parts:
+
+- **Season Sim**: real Formula 1 seasons from 2010 to 2026. A neural network trained on real results predicts every race,
+  10,000 simulated seasons show the title odds, and you can watch any race or take over a team's pit wall.
+- **The Meridian Open Series**: the original game, with invented teams, drivers and circuits, a career mode and challenges.
+
+You are not the driver. You are the person who decides when to stop, which tyres to fit and when to pray for rain.
+
+Unofficial fan project, not associated with Formula 1. Race data comes from the
+[Jolpica-F1 API](https://github.com/jolpica/jolpica-f1); check its terms before any commercial use.
 
 ## Run it
 
@@ -17,8 +23,62 @@ Needs Python 3.11+ and a terminal of at least 80x24 with colour. It gets better 
 from 118 columns you see map, predictor, weather and radio at once.
 New here? Choose **Tutorial** in the main menu.
 
-Saves, settings, replays, exports and statistics live in `~/.pitwall`
-(set `PITWALL_HOME` to move them). There is no network access of any kind.
+Saves, settings, replays, exports and statistics live in `~/.pitwall` (set `PITWALL_HOME` to move them).
+The race data and trained models are included, so everything runs offline. Only `pitwall data fetch` and
+`pitwall update` use the network.
+
+## Season Sim
+
+Open it from the main menu or with `pitwall season`.
+
+1. **Project the coming season**, or **replay a past one** from any round. Pick the team you want to run.
+2. The **hub** shows title odds, standings, calendar with favourites, records, and in a replay how your season compares
+   with reality.
+3. Before each race a **prediction card** shows win, podium, points and retirement chances. Then choose:
+
+| Key | |
+| --- | --- |
+| `Q` | Quick sim: an instant result |
+| `W` | Watch the race on the Pit Wall screen |
+| `P` | Take the pit wall for your team |
+| `R` | Use what really happened (replays) |
+| `L` | Race distance for watching: 100%, 50% or 25% |
+
+4. Afterwards: result against prediction, the biggest surprises, how the odds moved and, if you ran the pit wall, how many
+   points your calls were worth compared with an AI in the same race.
+
+**What if…** swaps drivers (`S` twice), brings in reserves (`H`), and changes strength (arrows) or retirement risk (`-` `+`).
+`E` and `I` write and read a JSON file with the whole line-up and calendar. In the hub, `F` simulates the rest of
+the season and `X` exports CSV and HTML.
+
+### How good are the predictions?
+
+Tested on 115 races from 2022 to 2026, each predicted by a model trained only on earlier seasons:
+
+| Race day | Picks the winner | Order (Spearman) | Winner log loss |
+| --- | --- | --- | --- |
+| **StrengthNet** | 56.5% | **0.806** | **1.278** |
+| LightGBM | **60.0%** | 0.798 | 1.425 |
+| Starting grid | 57.4% | 0.742 | 1.465 |
+| Driver + team Elo | 41.7% | 0.733 | 1.739 |
+
+It is clearly better than the grid at ordering the field and at honest odds, and no better at simply naming the winner.
+It badly misjudged 2026, the year the rules changed. [MODEL_CARD.md](MODEL_CARD.md) has everything, including what
+did not work.
+
+### Commands
+
+```bash
+pitwall season --headless                             # print the projection
+pitwall season --headless --year 2021 --from-round 15 # replay from any round
+pitwall season --write-lineup grid.json               # edit it, then use --lineup grid.json
+pitwall update                                        # pull the newest race and refresh the projection
+pitwall data check                                    # row counts and the points audit
+pip install -e ".[ml]"                                # PyTorch and LightGBM, only for the next two
+pitwall train                                         # retrain every model (about a minute)
+pitwall backtest                                      # rerun the exam, write tables and charts
+pitwall data fetch                                    # download everything again, politely (10 minutes or more)
+```
 
 ## What it looks like
 
@@ -85,7 +145,7 @@ Other screens, in words:
 | Replay | arrows 30 s, `[` `]` lap, `<` `>` event, `HOME` `END`, plus pause, speed and view |
 | Menus | arrows, `ENTER`, `ESC`; `X` exports CSV and HTML from a report or headquarters |
 
-## Modes
+## Meridian Open Series modes
 
 - **Quick Race**: any circuit, team, distance and weather, or a preset.
 - **Career**: practice, three-round knockout qualifying and race, twelve times a season. Budget cap,
@@ -158,6 +218,13 @@ sim/       pure Python + numpy, no UI, strict typing
   engine           the race                       overtake   passing and contact odds
   strategy         planner + AI strategists       predictor  vectorised Monte Carlo
   sessions         practice, qualifying           trackgen   procedural circuits
+f1/        Season Sim
+  client, store    polite cached download, SQLite, validation    lineage   which team became which
+  points           scoring rules of each era                     features  what was known before each race
+  train, net       StrengthNet in PyTorch, inference in numpy     calibrate honest probabilities
+  backtest         walk-forward exam and baselines                pl        ranking maths
+  seasonsim        10,000 championships at once                   game      saves, races, what-ifs
+  bridge           model strengths into engine races and back     bundle    shipped data and models
 career/    seasons, development tree, market, saves with migrations
 stats/     SQLite records, CSV and HTML exports
 story.py   radio and commentary, generated from race events
