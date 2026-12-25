@@ -17,7 +17,7 @@ Page = Callable[[Race, Palette, int, set[int]], Text]
 
 
 def _heading(text: str, p: Palette, width: int) -> Text:
-    return Text(fit(f" {text}", width) + "\n", style=f"bold {p.fg} on {p.panel}")
+    return Text().append(fit(f" {text}", width) + "\n", style=f"bold {p.fg} on {p.panel}")
 
 
 def results(race: Race, p: Palette, width: int, mine: set[int]) -> Text:

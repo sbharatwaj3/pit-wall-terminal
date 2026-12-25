@@ -53,4 +53,14 @@ RaceScreen.-huge #pred { height: 11; }
 #facts { height: auto; padding: 0 1; }
 DataTable { height: 1fr; scrollbar-size-vertical: 1; scrollbar-size-horizontal: 1; }
 Tabs { height: 2; }
-Input { height: 3; }
+Input, Input:focus { height: 3; background: $background; border: round $primary; }
+
+/* career */
+#hq-left { width: 24; height: 1fr; }
+#hq-cash { height: 3; padding: 0 1; }
+#hq-page { width: 1fr; }
+#items { height: 1fr; }
+#detail { height: auto; min-height: 5; border-top: solid $panel; padding: 0 1; }
+Practice Form, QualifyingScreen Form, RaceBriefing Form { width: 1fr; }
+Practice #side-map { width: 1fr; }
+QualifyingScreen #facts { margin-top: 1; }

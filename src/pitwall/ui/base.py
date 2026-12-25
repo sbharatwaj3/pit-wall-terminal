@@ -170,8 +170,8 @@ class Form(Widget, can_focus=True):
 class Sheet(VerticalScroll):
     """Scrollable page of Rich text produced by a draw function of the available width."""
 
-    def __init__(self, draw: Callable[[int], Text], id: str | None = None) -> None:
-        super().__init__(id=id)
+    def __init__(self, draw: Callable[[int], Text], id: str | None = None, classes: str | None = None) -> None:
+        super().__init__(id=id, classes=classes)
         self.draw = draw
         self._body = Static()
 

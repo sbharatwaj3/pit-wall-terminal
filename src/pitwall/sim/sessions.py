@@ -195,14 +195,14 @@ class Qualifying:
             t -= 0.16
             spread *= 1.8
             if rng.random() < 0.09 + 0.002 * (100 - e.consistency):
-                return QualiLap(index, None, compound, "lap deleted: ran wide")
+                return QualiLap(index, None, compound, "deleted")
         elif call.risk is Risk.BANKER:
             t += 0.14
             spread *= 0.6
         traffic = {Release.EARLY: 0.03, Release.MIDDLE: 0.08, Release.LATE: 0.17}[call.release]
         if rng.random() < traffic:
             t += rng.uniform(0.2, 0.7)
-            note = "caught traffic"
+            note = "traffic"
         return QualiLap(index, t + rng.gauss(0.0, spread), compound, note)
 
     def run_round(self, calls: dict[int, QualiCall] | None = None) -> list[QualiLap]:

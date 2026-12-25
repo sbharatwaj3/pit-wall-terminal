@@ -101,6 +101,10 @@ class MainMenu(PitWallScreen):
             app.show_help("race")
         elif key == "quick":
             app.push_screen(QuickRace())
+        elif key == "career":
+            from .career import CareerMenu
+
+            app.push_screen(CareerMenu())
 
 
 class RaceSetup(PitWallScreen):
@@ -193,6 +197,11 @@ def track_choice() -> Choice:
     return Choice("track", "Circuit", [(s.id, s.name) for s in track_specs().values()], hint="Where to race.")
 
 
+def difficulty_choice(current: str) -> Choice:
+    options: list[tuple[object, str]] = [(d, d) for d in DIFFICULTIES]
+    return Choice("difficulty", "Rivals", options, hint="How sharp the other strategists are.").select(current)
+
+
 def quick_config(
     values: dict[str, object], teams: list[str], seed: int | None = None
 ) -> tuple[RaceConfig, list[list[int]]]:
@@ -228,9 +237,7 @@ class QuickRace(RaceSetup):
             team_choice(),
             Choice("length", "Distance", list(LENGTHS), 1, "Share of the full race distance."),
             Choice("weather", "Weather", list(WEATHER), hint="Local climate uses the circuit's own rain risk."),
-            Choice(
-                "difficulty", "Rivals", [(d, d) for d in DIFFICULTIES], hint="How sharp the other strategists are."
-            ).select(self.settings.difficulty),
+            difficulty_choice(self.settings.difficulty),
         ]
 
     def on_form_changed(self, event: Form.Changed) -> None:
