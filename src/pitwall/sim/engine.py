@@ -453,7 +453,9 @@ class Race:
                         free = min(max(free, ahead_exit + 0.06), ceiling - 0.03)
                         break
                     continue
-            free = max(free, ahead_exit + gap_min)
+            # stuck: hang back to breathe in the corners, close right up in the zones
+            air = 0.12 if seg.zone else 0.55
+            free = max(free, ahead_exit + gap_min + (car.rng.random() * air if racing else 0.0))
             if free >= ceiling:
                 free = (ahead_exit + ceiling) / 2
             break

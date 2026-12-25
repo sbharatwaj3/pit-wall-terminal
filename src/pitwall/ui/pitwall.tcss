@@ -1,0 +1,56 @@
+/* Layout only: colours come from the active theme. */
+
+Screen { background: $background; color: $foreground; }
+Footer { background: $panel; }
+#title { height: 1; dock: top; }
+Sheet { scrollbar-size-vertical: 1; padding: 0 1; height: 1fr; }
+Form { height: auto; margin: 1 1; }
+.row { height: 1fr; }
+.half { width: 1fr; height: 1fr; }
+.pad { padding: 1 2; }
+.dim { color: $foreground 60%; }
+
+/* dialogs */
+Confirm { align: center middle; background: $background 60%; }
+#dialog { width: 56; height: auto; border: round $primary; background: $panel; padding: 1 2; }
+#dialog-text { margin-bottom: 1; }
+#dialog-keys { text-align: center; color: $primary; }
+
+/* main menu */
+#menu-left { width: 30; height: 1fr; padding: 0 1; }
+#logo { height: 4; color: $primary; width: 100%; }
+OptionList { border: none; background: $background; height: 1fr; scrollbar-size-vertical: 1; }
+OptionList:focus { border: none; background-tint: transparent; }
+#menu-right { width: 1fr; height: 1fr; padding: 0 1; }
+#attract { height: 1fr; }
+#blurb { height: 4; }
+
+/* race screen: narrow by default */
+RaceScreen { layout: vertical; }
+RaceScreen Pane { width: 1fr; }
+RaceScreen #head, RaceScreen #tick, RaceScreen #keys { height: 1; }
+RaceScreen #body { height: 1fr; }
+RaceScreen #tower { width: 36; height: 100%; }
+RaceScreen #mid { width: 1fr; height: 100%; }
+RaceScreen #view { height: 1fr; }
+RaceScreen #driver0, RaceScreen #driver1 { height: 4; }
+RaceScreen #mini { height: 3; }
+RaceScreen #coach { height: 4; padding: 0 1; }
+RaceScreen #side { display: none; width: 38; height: 100%; }
+RaceScreen.-wide #side, RaceScreen.-huge #side { display: block; }
+RaceScreen.-wide #mini, RaceScreen.-huge #mini { display: none; }
+RaceScreen.-wide #mid, RaceScreen.-huge #mid { margin: 0 1; }
+RaceScreen.-huge #tower { width: 59; }
+RaceScreen.-huge #side { width: 64; }
+RaceScreen.-tall #driver0, RaceScreen.-tall #driver1 { height: 9; }
+RaceScreen #pred { height: 10; }
+RaceScreen #wx { height: 9; }
+RaceScreen #radio { height: 1fr; }
+RaceScreen.-huge #pred { height: 11; }
+
+/* two-column menu screens collapse gracefully */
+#side-map { height: 1fr; min-height: 6; }
+#facts { height: auto; padding: 0 1; }
+DataTable { height: 1fr; scrollbar-size-vertical: 1; scrollbar-size-horizontal: 1; }
+Tabs { height: 2; }
+Input { height: 3; }

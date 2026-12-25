@@ -37,7 +37,7 @@ class Plan:
 
     def describe(self) -> str:
         if not self.stops:
-            return "until weather forces it" if self.cost == 1.0 else "run to the end"
+            return "5+ laps, then as weather needs" if self.cost == 1.0 else "run to the end"
         return " + ".join(f"{SPECS[c].letter} in {n}" if n else f"{SPECS[c].letter} now" for n, c in self.stops)
 
 

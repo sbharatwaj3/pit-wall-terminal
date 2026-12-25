@@ -19,6 +19,7 @@ from .track import N_SEGS
 from .tyres import DRY, Compound, TyreSet, ideal_compound, stint_losses, water_loss
 
 FloatArray = NDArray[np.float64]
+STAY_OUT_LAPS = 5  # in the wet, "stay out" means: no stop for at least this long
 
 
 @dataclass(slots=True)
@@ -110,11 +111,12 @@ def snapshot(race: Race, tyre_bias: dict[Compound, float] | None = None) -> Snap
 
 
 def _lap_losses(
-    snap: Snapshot, tyre: TyreSet, stops: list[tuple[int, Compound]]
+    snap: Snapshot, tyre: TyreSet, stops: list[tuple[int, Compound]], hold: int = 0
 ) -> tuple[FloatArray, NDArray[np.bool_]]:
     """Loss for each remaining lap plus a mask of the laps that begin with a stop.
 
-    Weather-forced tyre changes are inserted greedily on top of the given plan.
+    Weather-forced tyre changes are inserted greedily on top of the given plan, but not
+    before lap ``hold``.
     """
     n = snap.laps_left
     losses = np.zeros(n)
@@ -129,7 +131,7 @@ def _lap_losses(
     for lap in range(n):
         w = snap.water[lap]
         new = pending.pop(lap, None)
-        if new is None and lap - changed_at > 2:
+        if new is None and lap >= hold and lap - changed_at > 2:
             ideal = ideal_compound(w)
             mismatch = ideal.is_dry != compound.is_dry or (not ideal.is_dry and ideal is not compound)
             if mismatch and water_loss(compound, w) - water_loss(ideal, w) > 5.0:
@@ -149,7 +151,9 @@ def _lap_losses(
     return losses, boxes
 
 
-def _simulate(snap: Snapshot, target: int, stops: list[tuple[int, Compound]], sims: int) -> NDArray[np.int64]:
+def _simulate(
+    snap: Snapshot, target: int, stops: list[tuple[int, Compound]], sims: int, hold: int = 0
+) -> NDArray[np.int64]:
     """Finishing positions (one per simulation) of the target car."""
     n = snap.laps_left
     count = len(snap.cars)
@@ -161,7 +165,7 @@ def _simulate(snap: Snapshot, target: int, stops: list[tuple[int, Compound]], si
         plan = stops if car.index == target else car.ai_plan
         if car.index == target:
             me = i
-        losses, box = _lap_losses(snap, car.tyre, plan)
+        losses, box = _lap_losses(snap, car.tyre, plan, hold if car.index == target else 0)
         pace[:, i] = losses + car.pace
         boxes[:, i] = box
     noise = np.array([c.noise for c in snap.cars])
@@ -227,7 +231,7 @@ def candidate_plans(snap: Snapshot, target: int) -> list[tuple[str, Plan]]:
         if want.is_dry:
             want = model.best_plan(n, None, car.used).stops[0][1]
         plans.append(("Box now", Plan(((0, want),), 0.0)))
-        plans.append(("Box in 3", Plan(((min(3, n - 1), want),), 0.0)))
+        plans.append(("Box in 2", Plan(((min(2, n - 1), want),), 0.0)))
         return plans
     factor = SC_PIT_FACTOR if snap.neutral else 1.0
     plans.append(("Box now", model.best_plan(n, None, car.used, max_stops=2, first_pit_factor=factor)))
@@ -245,7 +249,8 @@ def predict(snap: Snapshot, target: int, sims: int = 160) -> list[Forecast]:
     car = next(c for c in snap.cars if c.index == target)
     out = []
     for label, plan in candidate_plans(snap, target):
-        pos = _simulate(snap, target, list(plan.stops), sims)
+        hold = STAY_OUT_LAPS if label == "Stay out" and not dry_race else 0
+        pos = _simulate(snap, target, list(plan.stops), sims, hold)
         compounds = {c for c in car.used if c.is_dry} | {c for _, c in plan.stops}
         if dry_race and len(compounds) < 2 and all(c.is_dry for c in car.used):
             pos = np.minimum(len(snap.cars), pos + 6)  # the one-compound penalty costs about this much

@@ -125,6 +125,12 @@ class Track:
         self.xs, self.ys = smooth_loop(spec.layout.points)
         metres = spec.length_km * 1000.0
         self.ds = metres / SAMPLES
+        self.bounds = (  # x min, y min, x max, y max
+            float(np.min(self.xs)),
+            float(np.min(self.ys)),
+            float(np.max(self.xs)),
+            float(np.max(self.ys)),
+        )
         step = float(np.hypot(self.xs[1] - self.xs[0], self.ys[1] - self.ys[0]))
         self.kappa = _curvature(self.xs, self.ys) * step / self.ds
         self.speed = _speed_profile(self.kappa, self.ds, spec.grip)
