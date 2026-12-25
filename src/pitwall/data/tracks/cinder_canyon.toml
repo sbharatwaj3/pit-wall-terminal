@@ -1,0 +1,46 @@
+id = "cinder_canyon"
+name = "Cinder Canyon"
+location = "Red Mesa Territory"
+style = "canyon"
+description = "A drag race between rock walls. Hot, loud and hard on everything with a fan in it."
+round = 9
+
+length_km = 5.9
+laps = 52
+pit_loss_s = 24.0        # seconds lost by a normal stop, stationary time included
+abrasion = 1.15        # tyre wear multiplier (1.0 = average)
+grip = 1.00            # cornering grip (street circuits are low)
+overtaking = 0.85      # 0 = procession, 1 = slipstream festival
+evolution = 0.60       # how much grip the racing line gains over a race
+
+sector_splits = [0.33, 0.66]   # lap-distance fractions where sectors 1 and 2 end
+
+[climate]
+air_temp = 33
+track_temp = 47
+rain_chance = 0.05    # chance that a race here sees rain
+night = false
+
+# Overtake-assist zones, as lap-distance fractions. A zone may wrap past the line.
+[[overtake_zones]]
+start = 0.37
+end = 0.43
+
+[[overtake_zones]]
+start = 0.53
+end = 0.62
+
+[[overtake_zones]]
+start = 0.95
+end = 0.13
+
+[layout]
+# Closed loop of control points (x right, y down, any scale). First point = start line.
+points = [
+  [40, 42], [62, 43], [85, 42], [95, 36], [90, 27], [76, 26],
+  [60, 32], [50, 28], [56, 19], [72, 17], [90, 17], [95, 9],
+  [86, 3], [66, 5], [44, 8], [36, 16], [34, 26], [24, 30],
+  [16, 24], [20, 12], [12, 6], [4, 14], [4, 30], [12, 40],
+]
+# Names are handed out to the detected corners in lap order.
+corner_names = ["Dynamite", "Rattler", "Assay Office", "Slag Heap", "Echo Wall", "Vulture", "Mine Shaft"]

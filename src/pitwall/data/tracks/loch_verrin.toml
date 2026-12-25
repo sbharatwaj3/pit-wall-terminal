@@ -1,0 +1,38 @@
+id = "loch_verrin"
+name = "Loch Verrin"
+location = "Verrin Isles"
+style = "classic"
+description = "A fast ribbon around cold water. If you can see the far shore, it is about to rain."
+round = 5
+
+length_km = 5.1
+laps = 60
+pit_loss_s = 19.5        # seconds lost by a normal stop, stationary time included
+abrasion = 0.90        # tyre wear multiplier (1.0 = average)
+grip = 1.00            # cornering grip (street circuits are low)
+overtaking = 0.70      # 0 = procession, 1 = slipstream festival
+evolution = 0.35       # how much grip the racing line gains over a race
+
+sector_splits = [0.33, 0.67]   # lap-distance fractions where sectors 1 and 2 end
+
+[climate]
+air_temp = 13
+track_temp = 19
+rain_chance = 0.45    # chance that a race here sees rain
+night = false
+
+# Overtake-assist zones, as lap-distance fractions. A zone may wrap past the line.
+[[overtake_zones]]
+start = 0.97
+end = 0.21
+
+[layout]
+# Closed loop of control points (x right, y down, any scale). First point = start line.
+points = [
+  [35, 40], [60, 41], [80, 38], [90, 30], [84, 22], [72, 21],
+  [66, 15], [72, 7], [62, 2], [48, 4], [42, 12], [46, 21],
+  [40, 28], [28, 26], [24, 17], [28, 8], [18, 3], [7, 8],
+  [5, 20], [10, 31], [20, 38],
+]
+# Names are handed out to the detected corners in lap order.
+corner_names = ["Heron", "Peat Cutting", "Kelpie", "Boathouse", "Stag Leap", "Fiddler's", "Drowned Bell"]

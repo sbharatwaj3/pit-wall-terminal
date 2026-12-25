@@ -1,0 +1,489 @@
+# Original teams and drivers of the Meridian Open Series. Ratings run 0-100.
+# Copy a [[teams]] block plus two [[drivers]] blocks to add your own.
+series = "Meridian Open Series"
+
+[[teams]]
+id = "corvane"
+name = "Corvane Racing"
+code = "COR"
+color = "#e5484d"
+power = 93
+aero = 91
+reliability = 86
+pit_crew = 88
+budget = 95
+motto = "Titles are expected here. Second place gets a quiet debrief."
+
+[[teams]]
+id = "halcyon"
+name = "Halcyon Works"
+code = "HAL"
+color = "#3dd6c6"
+power = 90
+aero = 93
+reliability = 90
+pit_crew = 90
+budget = 92
+motto = "Slide rules, silence and beautiful aerodynamics."
+
+[[teams]]
+id = "veloq"
+name = "Veloq Dynamics"
+code = "VEL"
+color = "#f5a524"
+power = 94
+aero = 86
+reliability = 80
+pit_crew = 84
+budget = 86
+motto = "All engine, all the time. Bring spare engines."
+
+[[teams]]
+id = "obsidian"
+name = "Obsidian Kite"
+code = "OBK"
+color = "#a78bfa"
+power = 86
+aero = 90
+reliability = 84
+pit_crew = 86
+budget = 82
+motto = "Former hang-glider engineers who never got over it."
+
+[[teams]]
+id = "solenne"
+name = "Solenne GP"
+code = "SOL"
+color = "#4c9aff"
+power = 87
+aero = 85
+reliability = 88
+pit_crew = 82
+budget = 78
+motto = "Elegant cars, elegant catering, awkward pit stops."
+
+[[teams]]
+id = "kestrel"
+name = "Kestrel Nine"
+code = "KES"
+color = "#8bd450"
+power = 82
+aero = 86
+reliability = 85
+pit_crew = 87
+budget = 70
+motto = "Nine founders, one shed, a lot of overtime."
+
+[[teams]]
+id = "brightwater"
+name = "Brightwater Motorsport"
+code = "BRW"
+color = "#38bdf8"
+power = 84
+aero = 80
+reliability = 91
+pit_crew = 83
+budget = 66
+motto = "If it finishes, it scores. It nearly always finishes."
+
+[[teams]]
+id = "ironvale"
+name = "Ironvale Racing"
+code = "IRV"
+color = "#c0c4cc"
+power = 85
+aero = 76
+reliability = 87
+pit_crew = 80
+budget = 60
+motto = "Built like a bridge. Corners like one too."
+
+[[teams]]
+id = "tarnlocke"
+name = "Tarn & Locke"
+code = "TAL"
+color = "#f472b6"
+power = 77
+aero = 82
+reliability = 82
+pit_crew = 81
+budget = 54
+motto = "Family outfit. The family argues about everything."
+
+[[teams]]
+id = "pemberly"
+name = "Pemberly Union"
+code = "PEM"
+color = "#d9b36c"
+power = 78
+aero = 75
+reliability = 83
+pit_crew = 78
+budget = 48
+motto = "Owned by its fans, who attend every meeting."
+
+[[drivers]]
+id = "idris"
+name = "Idris Valkoren"
+code = "VLK"
+number = 7
+team = "corvane"
+pace = 96
+consistency = 91
+tyre_management = 86
+aggression = 72
+wet_skill = 84
+racecraft = 93
+age = 29
+
+[[drivers]]
+id = "maeve"
+name = "Maeve Tollander"
+code = "TOL"
+number = 22
+team = "corvane"
+pace = 90
+consistency = 88
+tyre_management = 91
+aggression = 55
+wet_skill = 80
+racecraft = 86
+age = 27
+
+[[drivers]]
+id = "rafe"
+name = "Rafe Okonlind"
+code = "OKO"
+number = 11
+team = "halcyon"
+pace = 94
+consistency = 93
+tyre_management = 90
+aggression = 58
+wet_skill = 88
+racecraft = 88
+age = 31
+
+[[drivers]]
+id = "suri"
+name = "Suri Castellane"
+code = "CAS"
+number = 48
+team = "halcyon"
+pace = 91
+consistency = 82
+tyre_management = 80
+aggression = 80
+wet_skill = 78
+racecraft = 90
+age = 23
+
+[[drivers]]
+id = "anton"
+name = "Anton Drezmir"
+code = "DRZ"
+number = 3
+team = "veloq"
+pace = 92
+consistency = 80
+tyre_management = 72
+aggression = 93
+wet_skill = 76
+racecraft = 91
+age = 26
+
+[[drivers]]
+id = "keiko"
+name = "Keiko Aramavale"
+code = "ARV"
+number = 61
+team = "veloq"
+pace = 88
+consistency = 90
+tyre_management = 84
+aggression = 52
+wet_skill = 92
+racecraft = 82
+age = 28
+
+[[drivers]]
+id = "bastian"
+name = "Bastian Roukemoor"
+code = "ROU"
+number = 19
+team = "obsidian"
+pace = 89
+consistency = 84
+tyre_management = 82
+aggression = 76
+wet_skill = 85
+racecraft = 87
+age = 30
+
+[[drivers]]
+id = "noor"
+name = "Noor Haldanish"
+code = "HDN"
+number = 27
+team = "obsidian"
+pace = 87
+consistency = 86
+tyre_management = 93
+aggression = 48
+wet_skill = 82
+racecraft = 81
+age = 25
+
+[[drivers]]
+id = "lucien"
+name = "Lucien Marchetaux"
+code = "MRX"
+number = 14
+team = "solenne"
+pace = 90
+consistency = 78
+tyre_management = 79
+aggression = 85
+wet_skill = 70
+racecraft = 88
+age = 33
+
+[[drivers]]
+id = "ines"
+name = "Ines Quillfeather"
+code = "QUI"
+number = 52
+team = "solenne"
+pace = 85
+consistency = 87
+tyre_management = 85
+aggression = 60
+wet_skill = 90
+racecraft = 80
+age = 24
+
+[[drivers]]
+id = "wren"
+name = "Wren Achterdal"
+code = "ACH"
+number = 9
+team = "kestrel"
+pace = 88
+consistency = 81
+tyre_management = 83
+aggression = 74
+wet_skill = 81
+racecraft = 86
+age = 21
+
+[[drivers]]
+id = "tomas"
+name = "Tomas Verrilhao"
+code = "VER"
+number = 36
+team = "kestrel"
+pace = 83
+consistency = 85
+tyre_management = 80
+aggression = 66
+wet_skill = 74
+racecraft = 82
+age = 28
+
+[[drivers]]
+id = "callum"
+name = "Callum Fennimoor"
+code = "FEN"
+number = 41
+team = "brightwater"
+pace = 84
+consistency = 92
+tyre_management = 90
+aggression = 40
+wet_skill = 86
+racecraft = 78
+age = 35
+
+[[drivers]]
+id = "priya"
+name = "Priya Devarsen"
+code = "DEV"
+number = 18
+team = "brightwater"
+pace = 86
+consistency = 80
+tyre_management = 78
+aggression = 70
+wet_skill = 83
+racecraft = 84
+age = 22
+
+[[drivers]]
+id = "gunnar"
+name = "Gunnar Stavlund"
+code = "STV"
+number = 70
+team = "ironvale"
+pace = 82
+consistency = 83
+tyre_management = 76
+aggression = 88
+wet_skill = 95
+racecraft = 83
+age = 32
+
+[[drivers]]
+id = "oksana"
+name = "Oksana Brevikly"
+code = "BRV"
+number = 33
+team = "ironvale"
+pace = 84
+consistency = 79
+tyre_management = 82
+aggression = 72
+wet_skill = 79
+racecraft = 80
+age = 24
+
+[[drivers]]
+id = "dario"
+name = "Dario Pellinsky"
+code = "PEL"
+number = 24
+team = "tarnlocke"
+pace = 83
+consistency = 74
+tyre_management = 74
+aggression = 90
+wet_skill = 72
+racecraft = 85
+age = 27
+
+[[drivers]]
+id = "freya"
+name = "Freya Monkvist"
+code = "MKV"
+number = 57
+team = "tarnlocke"
+pace = 81
+consistency = 86
+tyre_management = 88
+aggression = 50
+wet_skill = 88
+racecraft = 77
+age = 23
+
+[[drivers]]
+id = "jory"
+name = "Jory Whitlatch"
+code = "WHI"
+number = 66
+team = "pemberly"
+pace = 79
+consistency = 88
+tyre_management = 86
+aggression = 45
+wet_skill = 77
+racecraft = 74
+age = 36
+
+[[drivers]]
+id = "amadi"
+name = "Amadi Nkemeluwa"
+code = "NKE"
+number = 85
+team = "pemberly"
+pace = 82
+consistency = 72
+tyre_management = 75
+aggression = 82
+wet_skill = 80
+racecraft = 81
+age = 20
+
+# Drivers without a seat: they appear on the career mode market.
+[[reserves]]
+id = "tova"
+name = "Tova Lindqvarn"
+code = "LQV"
+number = 44
+team = ""
+pace = 81
+consistency = 76
+tyre_management = 79
+aggression = 68
+wet_skill = 84
+racecraft = 79
+age = 19
+
+[[reserves]]
+id = "mateus"
+name = "Mateus Braganor"
+code = "BGN"
+number = 77
+team = ""
+pace = 80
+consistency = 82
+tyre_management = 83
+aggression = 57
+wet_skill = 75
+racecraft = 76
+age = 22
+
+[[reserves]]
+id = "hana"
+name = "Hana Kirisawae"
+code = "KRW"
+number = 15
+team = ""
+pace = 82
+consistency = 71
+tyre_management = 72
+aggression = 84
+wet_skill = 81
+racecraft = 80
+age = 18
+
+[[reserves]]
+id = "olek"
+name = "Olek Zawirnyk"
+code = "ZAW"
+number = 88
+team = ""
+pace = 77
+consistency = 87
+tyre_management = 85
+aggression = 44
+wet_skill = 79
+racecraft = 73
+age = 29
+
+[[reserves]]
+id = "esme"
+name = "Esme Darkwater"
+code = "DKW"
+number = 13
+team = ""
+pace = 79
+consistency = 78
+tyre_management = 81
+aggression = 71
+wet_skill = 90
+racecraft = 78
+age = 20
+
+[[reserves]]
+id = "kofi"
+name = "Kofi Asantewar"
+code = "ASW"
+number = 30
+team = ""
+pace = 78
+consistency = 80
+tyre_management = 77
+aggression = 75
+wet_skill = 73
+racecraft = 77
+age = 21
+

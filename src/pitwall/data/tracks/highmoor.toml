@@ -1,0 +1,46 @@
+id = "highmoor"
+name = "Highmoor Aerodrome"
+location = "Highmoor"
+style = "airfield"
+description = "An old airfield with old airfield bumps. Wind, wide lines and brave late braking."
+round = 11
+
+length_km = 5.7
+laps = 54
+pit_loss_s = 21.0        # seconds lost by a normal stop, stationary time included
+abrasion = 1.10        # tyre wear multiplier (1.0 = average)
+grip = 1.00            # cornering grip (street circuits are low)
+overtaking = 0.80      # 0 = procession, 1 = slipstream festival
+evolution = 0.45       # how much grip the racing line gains over a race
+
+sector_splits = [0.32, 0.63]   # lap-distance fractions where sectors 1 and 2 end
+
+[climate]
+air_temp = 17
+track_temp = 24
+rain_chance = 0.30    # chance that a race here sees rain
+night = false
+
+# Overtake-assist zones, as lap-distance fractions. A zone may wrap past the line.
+[[overtake_zones]]
+start = 0.43
+end = 0.54
+
+[[overtake_zones]]
+start = 0.83
+end = 0.88
+
+[[overtake_zones]]
+start = 0.92
+end = 0.12
+
+[layout]
+# Closed loop of control points (x right, y down, any scale). First point = start line.
+points = [
+  [50, 43], [85, 43], [96, 38], [94, 28], [80, 27], [64, 30],
+  [60, 22], [76, 16], [94, 14], [92, 5], [70, 3], [40, 4],
+  [36, 12], [44, 20], [40, 28], [24, 26], [20, 16], [24, 6],
+  [10, 3], [4, 12], [6, 30], [10, 40], [24, 43],
+]
+# Names are handed out to the detected corners in lap order.
+corner_names = ["Windsock", "Hangar Four", "Propwash", "Control Tower", "Flare Path", "Dispersal", "Chocks Away"]

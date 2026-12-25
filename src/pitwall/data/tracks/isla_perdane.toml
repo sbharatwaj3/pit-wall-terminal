@@ -1,0 +1,42 @@
+id = "isla_perdane"
+name = "Isla Perdane Grand Circuit"
+location = "Isla Perdane"
+style = "coastal"
+description = "The finale: clifftop curves, a tunnel of noise and usually a title on the line."
+round = 12
+
+length_km = 5.5
+laps = 56
+pit_loss_s = 21.0        # seconds lost by a normal stop, stationary time included
+abrasion = 1.00        # tyre wear multiplier (1.0 = average)
+grip = 1.00            # cornering grip (street circuits are low)
+overtaking = 0.65      # 0 = procession, 1 = slipstream festival
+evolution = 0.50       # how much grip the racing line gains over a race
+
+sector_splits = [0.33, 0.66]   # lap-distance fractions where sectors 1 and 2 end
+
+[climate]
+air_temp = 25
+track_temp = 33
+rain_chance = 0.22    # chance that a race here sees rain
+night = false
+
+# Overtake-assist zones, as lap-distance fractions. A zone may wrap past the line.
+[[overtake_zones]]
+start = 0.45
+end = 0.53
+
+[[overtake_zones]]
+start = 0.95
+end = 0.07
+
+[layout]
+# Closed loop of control points (x right, y down, any scale). First point = start line.
+points = [
+  [40, 43], [60, 41], [74, 43], [90, 38], [94, 28], [82, 24],
+  [70, 28], [60, 24], [66, 15], [82, 13], [90, 6], [76, 2],
+  [56, 4], [48, 12], [44, 22], [34, 26], [28, 18], [34, 8],
+  [24, 3], [10, 6], [6, 16], [14, 24], [8, 34], [16, 42],
+]
+# Names are handed out to the detected corners in lap order.
+corner_names = ["Lighthouse", "Smuggler", "Cactus", "Belvedere", "Tidepool", "Red Roofs", "Last Orders"]

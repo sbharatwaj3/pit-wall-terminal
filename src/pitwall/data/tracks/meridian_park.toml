@@ -1,0 +1,39 @@
+id = "meridian_park"
+name = "Meridian Park Raceway"
+location = "Meridian"
+style = "technical"
+description = "The championship's home track. Every kind of corner, and an engineer hiding behind each."
+round = 8
+
+length_km = 5.0
+laps = 61
+pit_loss_s = 20.0        # seconds lost by a normal stop, stationary time included
+abrasion = 1.00        # tyre wear multiplier (1.0 = average)
+grip = 1.00            # cornering grip (street circuits are low)
+overtaking = 0.50      # 0 = procession, 1 = slipstream festival
+evolution = 0.55       # how much grip the racing line gains over a race
+
+sector_splits = [0.33, 0.68]   # lap-distance fractions where sectors 1 and 2 end
+
+[climate]
+air_temp = 22
+track_temp = 31
+rain_chance = 0.20    # chance that a race here sees rain
+night = false
+
+# Overtake-assist zones, as lap-distance fractions. A zone may wrap past the line.
+[[overtake_zones]]
+start = 0.96
+end = 0.12
+
+[layout]
+# Closed loop of control points (x right, y down, any scale). First point = start line.
+points = [
+  [40, 44], [68, 44], [80, 40], [78, 33], [88, 28], [96, 20],
+  [90, 12], [78, 14], [74, 22], [62, 24], [58, 16], [64, 8],
+  [54, 3], [42, 5], [40, 14], [46, 22], [42, 30], [30, 30],
+  [26, 22], [30, 12], [20, 6], [8, 10], [6, 22], [14, 30],
+  [8, 38], [18, 44],
+]
+# Names are handed out to the detected corners in lap order.
+corner_names = ["Zero Degrees", "Observatory", "Sextant", "Compass Rose", "Longitude", "Plumb Line", "Datum"]

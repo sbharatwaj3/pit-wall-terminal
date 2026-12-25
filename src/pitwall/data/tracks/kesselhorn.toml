@@ -1,0 +1,43 @@
+id = "kesselhorn"
+name = "Kesselhorn Pass"
+location = "Upper Kessel"
+style = "mountain"
+description = "Climbs through the clouds and falls back out of them. The weather up here lies."
+round = 3
+
+length_km = 6.2
+laps = 50
+pit_loss_s = 22.0        # seconds lost by a normal stop, stationary time included
+abrasion = 0.95        # tyre wear multiplier (1.0 = average)
+grip = 0.85            # cornering grip (street circuits are low)
+overtaking = 0.60      # 0 = procession, 1 = slipstream festival
+evolution = 0.45       # how much grip the racing line gains over a race
+
+sector_splits = [0.32, 0.66]   # lap-distance fractions where sectors 1 and 2 end
+
+[climate]
+air_temp = 14
+track_temp = 20
+rain_chance = 0.40    # chance that a race here sees rain
+night = false
+
+# Overtake-assist zones, as lap-distance fractions. A zone may wrap past the line.
+[[overtake_zones]]
+start = 0.20
+end = 0.26
+
+[[overtake_zones]]
+start = 0.97
+end = 0.08
+
+[layout]
+# Closed loop of control points (x right, y down, any scale). First point = start line.
+points = [
+  [30, 43], [45, 42], [56, 38], [54, 31], [44, 28], [46, 22],
+  [58, 22], [70, 27], [80, 36], [90, 36], [95, 28], [88, 20],
+  [78, 16], [80, 8], [72, 3], [60, 7], [50, 13], [38, 10],
+  [28, 3], [16, 5], [12, 13], [20, 20], [30, 24], [28, 32],
+  [14, 30], [6, 36], [12, 42],
+]
+# Names are handed out to the detected corners in lap order.
+corner_names = ["Goat Track", "First Bell", "Avalanche", "Chapel Bend", "Snowline", "Eagle's Shelf", "Cable Car", "Cowbell Esses", "The Drop"]

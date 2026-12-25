@@ -1,0 +1,43 @@
+id = "glasshouse"
+name = "Glasshouse Docks"
+location = "Glasshouse Quarter"
+style = "street"
+description = "Night-shift street race between greenhouses and gantries. The kerbs bite back."
+round = 10
+
+length_km = 4.4
+laps = 66
+pit_loss_s = 18.5        # seconds lost by a normal stop, stationary time included
+abrasion = 0.75        # tyre wear multiplier (1.0 = average)
+grip = 0.60            # cornering grip (street circuits are low)
+overtaking = 0.50      # 0 = procession, 1 = slipstream festival
+evolution = 0.35       # how much grip the racing line gains over a race
+
+sector_splits = [0.32, 0.68]   # lap-distance fractions where sectors 1 and 2 end
+
+[climate]
+air_temp = 20
+track_temp = 25
+rain_chance = 0.28    # chance that a race here sees rain
+night = true
+
+# Overtake-assist zones, as lap-distance fractions. A zone may wrap past the line.
+[[overtake_zones]]
+start = 0.82
+end = 0.89
+
+[[overtake_zones]]
+start = 0.94
+end = 0.07
+
+[layout]
+# Closed loop of control points (x right, y down, any scale). First point = start line.
+points = [
+  [35, 42], [55, 42], [60, 38], [60, 32], [65, 29], [85, 29],
+  [89, 25], [89, 19], [84, 16], [70, 16], [66, 12], [66, 7],
+  [62, 3], [45, 3], [41, 7], [41, 14], [46, 18], [52, 21],
+  [50, 26], [40, 28], [30, 28], [26, 24], [26, 12], [22, 8],
+  [10, 8], [6, 12], [6, 38], [10, 42],
+]
+# Names are handed out to the detected corners in lap order.
+corner_names = ["Orchid", "Loading Bay", "Fern Alley", "Tomato Vine", "Gantry", "Night Shift", "Hothouse"]

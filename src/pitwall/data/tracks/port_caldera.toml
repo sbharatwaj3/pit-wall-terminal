@@ -1,0 +1,38 @@
+id = "port_caldera"
+name = "Port Caldera Street Circuit"
+location = "Caldera Free Port"
+style = "street"
+description = "Concrete walls, harbour smells and nowhere to pass. Track position is everything."
+round = 1
+
+length_km = 4.1
+laps = 68
+pit_loss_s = 21.0        # seconds lost by a normal stop, stationary time included
+abrasion = 0.80        # tyre wear multiplier (1.0 = average)
+grip = 0.55            # cornering grip (street circuits are low)
+overtaking = 0.45      # 0 = procession, 1 = slipstream festival
+evolution = 0.30       # how much grip the racing line gains over a race
+
+sector_splits = [0.33, 0.67]   # lap-distance fractions where sectors 1 and 2 end
+
+[climate]
+air_temp = 30
+track_temp = 34
+rain_chance = 0.18    # chance that a race here sees rain
+night = false
+
+# Overtake-assist zones, as lap-distance fractions. A zone may wrap past the line.
+[[overtake_zones]]
+start = 0.90
+end = 0.10
+
+[layout]
+# Closed loop of control points (x right, y down, any scale). First point = start line.
+points = [
+  [38, 38], [62, 38], [66, 34], [66, 28], [72, 25], [88, 25],
+  [92, 21], [92, 12], [88, 8], [74, 8], [70, 12], [66, 16],
+  [52, 16], [48, 12], [44, 6], [30, 6], [26, 10], [26, 18],
+  [20, 22], [8, 22], [5, 26], [5, 34], [10, 38],
+]
+# Names are handed out to the detected corners in lap order.
+corner_names = ["Customs House", "Crane Corner", "Net Loft", "Ferry Hairpin", "Bollard", "Fishmarket", "Lantern Steps", "Breakwater", "Anchor Chain"]

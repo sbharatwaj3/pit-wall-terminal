@@ -1,0 +1,45 @@
+id = "ardenfall"
+name = "Ardenfall Speedbowl"
+location = "Ardenfall Plains"
+style = "oval"
+description = "Flat-out sweepers joined by one nasty chicane. Engines cry, slipstreams win."
+round = 2
+
+length_km = 5.6
+laps = 56
+pit_loss_s = 23.5        # seconds lost by a normal stop, stationary time included
+abrasion = 1.05        # tyre wear multiplier (1.0 = average)
+grip = 1.00            # cornering grip (street circuits are low)
+overtaking = 0.95      # 0 = procession, 1 = slipstream festival
+evolution = 0.40       # how much grip the racing line gains over a race
+
+sector_splits = [0.34, 0.62]   # lap-distance fractions where sectors 1 and 2 end
+
+[climate]
+air_temp = 24
+track_temp = 36
+rain_chance = 0.15    # chance that a race here sees rain
+night = false
+
+# Overtake-assist zones, as lap-distance fractions. A zone may wrap past the line.
+[[overtake_zones]]
+start = 0.35
+end = 0.49
+
+[[overtake_zones]]
+start = 0.61
+end = 0.74
+
+[[overtake_zones]]
+start = 0.90
+end = 0.20
+
+[layout]
+# Closed loop of control points (x right, y down, any scale). First point = start line.
+points = [
+  [40, 42], [70, 42], [88, 38], [97, 27], [94, 13], [82, 5],
+  [60, 4], [55, 6], [53, 12], [47, 12], [45, 6], [40, 4], [20, 4], [7, 11], [3, 24],
+  [8, 37], [22, 42],
+]
+# Names are handed out to the detected corners in lap order.
+corner_names = ["The Long Lean", "Silo", "Threshers", "Barn Door", "Millwheel"]

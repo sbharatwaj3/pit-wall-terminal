@@ -1,0 +1,42 @@
+id = "nordhaven"
+name = "Nordhaven Forest Ring"
+location = "Nordhaven"
+style = "forest"
+description = "Pines on both sides, damp patches that never dry, and one very brave left-hander."
+round = 7
+
+length_km = 5.8
+laps = 53
+pit_loss_s = 22.5        # seconds lost by a normal stop, stationary time included
+abrasion = 0.85        # tyre wear multiplier (1.0 = average)
+grip = 0.95            # cornering grip (street circuits are low)
+overtaking = 0.55      # 0 = procession, 1 = slipstream festival
+evolution = 0.40       # how much grip the racing line gains over a race
+
+sector_splits = [0.33, 0.66]   # lap-distance fractions where sectors 1 and 2 end
+
+[climate]
+air_temp = 15
+track_temp = 22
+rain_chance = 0.35    # chance that a race here sees rain
+night = false
+
+# Overtake-assist zones, as lap-distance fractions. A zone may wrap past the line.
+[[overtake_zones]]
+start = 0.50
+end = 0.56
+
+[[overtake_zones]]
+start = 0.95
+end = 0.10
+
+[layout]
+# Closed loop of control points (x right, y down, any scale). First point = start line.
+points = [
+  [35, 42], [50, 43], [66, 38], [64, 29], [74, 25], [88, 30],
+  [96, 22], [90, 11], [76, 12], [68, 18], [58, 15], [62, 6],
+  [48, 2], [36, 6], [40, 15], [46, 24], [38, 31], [28, 27],
+  [24, 16], [14, 12], [5, 20], [10, 28], [6, 36], [14, 41],
+]
+# Names are handed out to the detected corners in lap order.
+corner_names = ["Sawmill", "Elk Crossing", "Root Cellar", "Lumberjack", "Mushroom", "Old Growth", "Owl Hollow"]

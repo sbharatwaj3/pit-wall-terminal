@@ -1,0 +1,43 @@
+id = "samaar"
+name = "Samaar Dunes Night Circuit"
+location = "Samaar"
+style = "desert"
+description = "Floodlights, cool sand and tarmac like a cheese grater. Look after your rears."
+round = 4
+
+length_km = 5.4
+laps = 57
+pit_loss_s = 20.5        # seconds lost by a normal stop, stationary time included
+abrasion = 1.20        # tyre wear multiplier (1.0 = average)
+grip = 1.00            # cornering grip (street circuits are low)
+overtaking = 0.75      # 0 = procession, 1 = slipstream festival
+evolution = 0.65       # how much grip the racing line gains over a race
+
+sector_splits = [0.3, 0.65]   # lap-distance fractions where sectors 1 and 2 end
+
+[climate]
+air_temp = 27
+track_temp = 33
+rain_chance = 0.02    # chance that a race here sees rain
+night = true
+
+# Overtake-assist zones, as lap-distance fractions. A zone may wrap past the line.
+[[overtake_zones]]
+start = 0.40
+end = 0.51
+
+[[overtake_zones]]
+start = 0.96
+end = 0.14
+
+[layout]
+# Closed loop of control points (x right, y down, any scale). First point = start line.
+points = [
+  [40, 42], [62, 42], [85, 42], [93, 37], [88, 30], [74, 28],
+  [70, 22], [78, 16], [92, 14], [95, 7], [86, 3], [60, 4],
+  [48, 8], [46, 16], [52, 24], [48, 31], [36, 31], [30, 24],
+  [32, 14], [26, 6], [12, 5], [5, 12], [8, 22], [16, 28],
+  [12, 35], [18, 41],
+]
+# Names are handed out to the detected corners in lap order.
+corner_names = ["Lamp Black", "Caravan", "Oasis", "Glass Dune", "Scorpion Tail", "Moonrise", "Well of Stars"]
