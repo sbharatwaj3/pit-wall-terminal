@@ -174,7 +174,8 @@ def _simulate(
     noise = np.array([c.noise for c in snap.cars])
     total = np.tile(np.array([c.behind for c in snap.cars]), (sims, 1))
     # judgement error on everybody's underlying pace, then random retirements for rivals
-    pace_error = rng.normal(0.0, 0.12, (sims, count))
+    wet = max(snap.water, default=0.0) > 0.1  # rain makes everybody harder to predict
+    pace_error = rng.normal(0.0, 0.40 if wet else 0.15, (sims, count))
     out_lap = np.where(rng.random((sims, count)) < 0.0016 * n, rng.integers(0, max(n, 1), (sims, count)), n + 1)
     out_lap[:, me] = n + 1
     order = np.argsort(total, axis=1)
@@ -255,7 +256,7 @@ def predict(snap: Snapshot, target: int, sims: int = 160) -> list[Forecast]:
         hold = STAY_OUT_LAPS if label == "Stay out" and not dry_race else 0
         pos = _simulate(snap, target, list(plan.stops), sims, hold)
         compounds = {c for c in car.used if c.is_dry} | {c for _, c in plan.stops}
-        if dry_race and len(compounds) < 2 and all(c.is_dry for c in car.used):
+        if snap.model.two_compounds and dry_race and len(compounds) < 2 and all(c.is_dry for c in car.used):
             pos = np.minimum(len(snap.cars), pos + 6)  # the one-compound penalty costs about this much
         total = len(snap.cars) + snap.retired
         hist = np.bincount(pos, minlength=total + 1)[1:] / sims

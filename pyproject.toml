@@ -14,7 +14,7 @@ dependencies = ["textual>=1.0", "rich>=13.7", "pydantic>=2.6", "numpy>=1.26"]
 dev = ["pytest>=8", "pytest-asyncio>=0.23", "pytest-xdist>=3.5", "hypothesis>=6.100", "ruff>=0.5", "mypy>=1.10"]
 
 [project.scripts]
-pitwall = "pitwall.cli:main"
+pitwall = "pitwall.cli:run"
 
 [tool.setuptools.packages.find]
 where = ["src"]

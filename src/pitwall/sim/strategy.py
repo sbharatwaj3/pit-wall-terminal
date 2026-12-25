@@ -44,7 +44,10 @@ class Plan:
 class StrategyModel:
     """Per-race table of cumulative tyre losses."""
 
-    def __init__(self, spec: TrackSpec, track_temp: float, laps: int, management: float = 1.0) -> None:
+    def __init__(
+        self, spec: TrackSpec, track_temp: float, laps: int, management: float = 1.0, two_compounds: bool = True
+    ) -> None:
+        self.two_compounds = two_compounds  # does the two-dry-compounds rule apply?
         self.spec = spec
         self.laps = laps
         self.pit_loss = spec.pit_loss_s
@@ -90,6 +93,8 @@ class StrategyModel:
             return rng.gauss(0.0, fuzz) if rng is not None and fuzz else 0.0
 
         def rule(*extra: Compound) -> float:
+            if not self.two_compounds:
+                return 0.0
             total = {c for c in used if c.is_dry} | set(extra)
             wet_used = any(not c.is_dry for c in used)
             return 0.0 if len(total) >= 2 or wet_used else TWO_COMPOUND_PENALTY

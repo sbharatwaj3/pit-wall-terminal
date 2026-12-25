@@ -6,6 +6,7 @@ import random
 from dataclasses import dataclass, field
 from enum import StrEnum
 
+from . import pace
 from .models import Entry
 from .specs import TrackSpec
 from .track import Track
@@ -178,15 +179,13 @@ class Qualifying:
     def lap_time(self, index: int, call: QualiCall, water: float) -> QualiLap:
         e = self.entries[index]
         rng = self.rng
-        car = sum(
-            s.share * (0.044 * (100 - e.power) * s.power + 0.050 * (100 - e.aero) * s.aero) for s in self.track.segments
-        )
+        car = pace.car_lap_loss(self.track.segments, e.power, e.aero)
         compound = call.compound
         if water > 0.10 and compound.is_dry:
             compound = Compound.WET if water > 0.55 else Compound.INTER
         grip = {Release.EARLY: 0.38, Release.MIDDLE: 0.18, Release.LATE: 0.0}[call.release]
         grip *= 0.5 + self.track.spec.evolution
-        t = self.track.base_lap - 0.9 + 0.031 * (100 - e.pace) + car + SPECS[compound].offset + grip
+        t = self.track.base_lap - 0.9 + pace.driver_loss(e.pace) + car + SPECS[compound].offset + grip
         t += water_loss(compound, water) * (1.0 + 0.0045 * (80 - e.wet_skill))
         t -= self.bonus.get(e.driver_id, 0.0) + e.setup + 0.12 * self.round
         spread = 0.08 + 0.0045 * (100 - e.consistency)

@@ -8,6 +8,7 @@ import os
 import statistics
 import time
 from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
 
 import pytest
 
@@ -48,7 +49,8 @@ def play_season(seed: int) -> dict:
 
 @pytest.fixture(scope="module")
 def seasons() -> list[dict]:
-    with ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
+    workers = min(4, os.cpu_count() or 1)
+    with ProcessPoolExecutor(workers, mp_context=get_context("spawn")) as pool:
         return list(pool.map(play_season, range(SEASONS), chunksize=5))
 
 

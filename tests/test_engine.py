@@ -287,6 +287,20 @@ def test_red_flag_parks_everyone_then_restarts_on_fresh_tyres():
     assert race.finished
 
 
+@pytest.mark.parametrize("when", [200.0, 260.0, 281.0, 288.0, 300.0, 330.0])
+def test_nobody_gains_or_loses_a_lap_under_a_red_flag(when):
+    race = Race(make_config(seed=3, laps=14, incidents=0))
+    race.run_until(when)
+    lead = race.cars[race.ranking()[0]].count
+    down = {c.index: (lead - c.count) // N_SEGS for c in race.cars}
+    order = race.ranking()
+    race._red_flag(race.time)
+    while not any(e.kind is EventKind.RESTART for e in race.events):
+        race.run_until(race.time + 5)
+    held = race.cars[order[0]].lap
+    assert {i: held - race.cars[i].lap for i in order} == down
+
+
 def test_retired_cars_stay_retired():
     race = find_race(EventKind.CRASH)
     crash = next(e for e in race.events if e.kind is EventKind.CRASH)
@@ -341,6 +355,14 @@ def test_one_compound_rule():
     assert race.cars[0].penalty_total == 30.0
     wet = Race(make_config(seed=5, laps=12, incidents=0, controlled=[0], weather="drying")).run()
     assert wet.cars[0].penalty_total == 0.0
+
+
+def test_short_races_waive_the_compound_rule_and_the_ai_knows():
+    short = Race(make_config("loch_verrin", seed=5, laps=8, incidents=0)).run()
+    assert sum(len(c.stops) for c in short.cars) == 0
+    assert all(c.penalty_total == 0 for c in short.cars)
+    long = Race(make_config("loch_verrin", seed=5, laps=12, incidents=0)).run()
+    assert all(len(c.used) >= 2 for c in long.cars)
 
 
 def test_running_dry_ends_the_race():

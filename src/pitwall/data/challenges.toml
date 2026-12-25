@@ -67,9 +67,9 @@ compound = "hard"
 wear = 0.1
 field_compound = "hard"
 field_wear = 0.1
-fuel = 0.85
+fuel = 0.86
 goal = "best"
-medals = [3, 5, 8]
+medals = [4, 6, 9]
 
 [[challenges]]
 id = "drying_line"
@@ -87,7 +87,7 @@ field_compound = "inter"
 field_wear = 0.25
 fronts = [{ start = -1100, duration = 1250, peak = 0.7 }]
 goal = "best"
-medals = [4, 6, 8]
+medals = [5, 6, 8]
 
 [[challenges]]
 id = "undercut"
@@ -139,7 +139,7 @@ wear = 0.2
 field_wear = 0.2
 fronts = [{ start = 420, duration = 2200, peak = 1.0, lag = [0.0, 40.0, 80.0] }]
 goal = "best"
-medals = [6, 8, 10]
+medals = [7, 9, 12]
 
 [[challenges]]
 id = "giant"
@@ -156,7 +156,7 @@ wear = 0.0
 field_compound = "medium"
 field_wear = 0.2
 goal = "best"
-medals = [7, 9, 11]
+medals = [8, 9, 11]
 
 [[challenges]]
 id = "false_alarm"
@@ -166,12 +166,12 @@ hint = "A light shower costs a couple of seconds a lap. A pit stop costs twenty.
 track = "meridian_park"
 team = "kestrel"
 laps = 22
-seed = 1010
-positions = [10, 16]
+seed = 1012
+positions = [12, 17]
 compound = "medium"
 wear = 0.15
 field_wear = 0.2
 rivals = 0.15
 fronts = [{ start = 500, duration = 300, peak = 0.3 }]
 goal = "best"
-medals = [8, 9, 11]
+medals = [7, 9, 11]

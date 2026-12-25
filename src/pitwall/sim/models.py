@@ -252,6 +252,7 @@ class Car:
     lap_noise: float = 0.0
     finish_time: float | None = None
     out_reason: str = ""
+    hold_lap: int = 0  # under a red flag: stop at the line once this many laps are complete
     cliff_called: bool = False
     low_fuel_called: bool = False
 

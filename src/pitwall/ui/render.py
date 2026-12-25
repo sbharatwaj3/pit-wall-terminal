@@ -371,7 +371,10 @@ def driver_panel(
     if height >= 8:
         dry = [c for c in car.used if c.is_dry]
         need = len(dry) < 2 and all(c.is_dry for c in car.used)
+        need = need and race.two_compounds
         text = "Rule: second dry compound still needed" if need else "Rule: compound rule satisfied"
+        if not race.two_compounds:
+            text = "Rule: any tyres allowed in this race"
         lines.append(Text(f" {text}", style=p.warn if need else p.good))
     if height >= 9 and plan:
         lines.append(Text(f" Plan: {plan}", style=p.accent))

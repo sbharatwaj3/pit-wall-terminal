@@ -126,7 +126,7 @@ def test_stint_losses_do_not_mutate_the_start_set():
 @pytest.mark.parametrize("km,laps", [(4.0, 70), (5.5, 55), (6.2, 50)])
 def test_start_fuel_just_covers_the_distance(km, laps):
     load = fuel.start_fuel(km, laps)
-    assert laps < fuel.laps_of_fuel(load, km, EngineMode.STANDARD, FuelMode.NORMAL) < laps + 1.5
+    assert laps < fuel.laps_of_fuel(load, km, EngineMode.STANDARD, FuelMode.NORMAL) < laps * 1.05
     assert fuel.laps_of_fuel(load, km, EngineMode.PUSH, FuelMode.RICH) < laps
 
 

@@ -703,7 +703,7 @@ class RaceBriefing(PitWallScreen):
 
     def compose(self) -> ComposeResult:
         rows = []
-        model = StrategyModel(self.config.track, self.preview.weather.track_temp, self.config.laps)
+        model = self.preview.model
         wet = self.preview.weather.mean_water()
         default = model.start_plan(self.config.laps)[0]
         if wet > 0.12:

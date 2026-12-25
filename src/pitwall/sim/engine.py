@@ -17,6 +17,7 @@ from collections.abc import Iterable
 from typing import Any
 
 from . import fuel as fuel_model
+from . import pace
 from .fuel import DEPLOY, DEPLOY_GAIN, ENGINE, FUEL, HARVEST, SECONDS_PER_KG, EngineMode, FuelMode
 from .loader import build_track
 from .models import (
@@ -96,7 +97,9 @@ class Race:
             config.weather,
             [Front(f.start, f.duration, f.peak, f.lag) for f in config.fronts] if config.fronts is not None else None,
         )
-        self.model = StrategyModel(config.track, self.weather.track_temp, config.laps)
+        # short races and challenge scenarios (which start mid-race) waive the two-compound rule
+        self.two_compounds = config.laps >= 10 and all(e.gap is None for e in config.entries)
+        self.model = StrategyModel(config.track, self.weather.track_temp, config.laps, two_compounds=self.two_compounds)
         self.rng = random.Random(root.getrandbits(64))
         self.strategists = [
             Strategist(i, self._skill(e, config.difficulty), random.Random(root.getrandbits(64)))
@@ -118,12 +121,10 @@ class Race:
         compound = e.compound or self.strategists[index].choose_start(self)
         inconsistent = (100.0 - e.consistency) / 100.0
         form = rng.gauss(0.0, 0.10 + 0.30 * inconsistent)  # how today is going
-        driver = 0.031 * (100.0 - e.pace) + form - e.setup
-        static = [
-            seg.share * (driver + 0.044 * (100.0 - e.power) * seg.power + 0.050 * (100.0 - e.aero) * seg.aero)
-            for seg in self.track.segments
-        ]
-        scale = cfg.incidents * 60.0 / max(cfg.laps, 60)
+        driver = pace.driver_loss(e.pace) + form - e.setup
+        static = [seg.share * (driver + pace.car_loss(seg, e.power, e.aero)) for seg in self.track.segments]
+        # shorter races are riskier per lap, so that they are not free of drama
+        scale = cfg.incidents * math.sqrt(60.0 / cfg.laps)
         tyre = TyreSet(compound, wear=e.wear)
         if e.gap is not None:
             tyre.temp = 90.0 if compound.is_dry else 65.0
@@ -614,6 +615,14 @@ class Race:
             return
         self.flag = Flag.RED
         self.neutralised += 1
+        # Everyone parks behind the leader on the lap the leader is on. Without this, cars that had
+        # not reached the line when the flag came out would be left a lap behind.
+        active = [c for c in self.cars if c.active]
+        if active:
+            leader = max(active, key=lambda c: (len(c.times), -c.index))
+            for car in active:
+                laps_down = (len(leader.times) - len(car.times)) // N_SEGS
+                car.hold_lap = leader.lap + 1 - laps_down
         self._emit(t, EventKind.RED_FLAG)
 
     def _resume_from_red(self) -> None:
@@ -693,7 +702,7 @@ class Race:
                 self._emit(t, EventKind.CHEQUERED, car)
             self._finish(car, t)
             return None
-        if self.flag is Flag.RED:
+        if self.flag is Flag.RED and car.lap >= car.hold_lap:
             car.status = Status.HELD
             car.pitting = False
             running = any(c.status in (Status.RUNNING, Status.PIT) for c in self.cars)
@@ -770,7 +779,7 @@ class Race:
     def _finish(self, car: Car, t: float) -> None:
         dry = {c for c in car.used if c.is_dry}
         treaded = any(not c.is_dry for c in car.used)
-        if len(dry) < 2 and not treaded and car.entry.gap is None and self.config.laps >= 10:
+        if self.two_compounds and len(dry) < 2 and not treaded:
             self._penalise(car, t, TWO_COMPOUND_PENALTY, "using only one dry compound")
         car.status = Status.FINISHED
         car.pitting = False

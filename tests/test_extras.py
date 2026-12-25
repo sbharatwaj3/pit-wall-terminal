@@ -34,15 +34,15 @@ CHALLENGES = {c.id: c for c in load_challenges()}
 
 # One winning idea per challenge: (lap to box, compound) for car 1, car 2 a lap later, plus standing orders.
 GOLD = {
-    "dark_clouds": (11, "wet", ["push"]),
-    "last_set": (3, "hard", ["push"]),
+    "dark_clouds": (8, "wet", ["push"]),
+    "last_set": (5, "soft", ["push"]),
     "long_way": (None, "", ["push"]),
-    "fumes": (None, "", ["push", "save"]),
+    "fumes": (None, "", ["save"]),
     "drying_line": (7, "soft", ["push"]),
-    "undercut": (4, "soft", ["push"]),
-    "double_stack": (7, "soft", ["push"]),
-    "thunder": (2, "wet", ["push"]),
-    "giant": (12, "hard", ["push"]),
+    "undercut": (6, "soft", ["push"]),
+    "double_stack": (6, "soft", ["push"]),
+    "thunder": (7, "wet", ["push"]),
+    "giant": (7, "hard", ["push"]),
     "false_alarm": (None, "", ["push"]),
 }
 
