@@ -69,6 +69,7 @@ class RaceScreen(PitWallScreen):
         self.view = "map"
         self.selected = [crew[0] if crew else 0 for crew in session.crews]
         self.choice = [Compound.MEDIUM, Compound.MEDIUM]  # hot-seat compound pickers
+        self.turn = 0  # hot seat: whose car the shared panes follow
         self.pit_mode = False
         self.predicted = False  # the player has looked at the predictor (tutorial)
         self.forecasts: dict[int, list[Forecast]] = {}
@@ -115,7 +116,7 @@ class RaceScreen(PitWallScreen):
         yield Pane(self._keys, "keys")
 
     def on_mount(self) -> None:
-        self.speed = self.settings.speed
+        self.speed = self.session.speed or self.settings.speed
         self.clock = time.monotonic()
         if self.session.coach is None:
             self.query_one("#coach").display = False
@@ -130,7 +131,7 @@ class RaceScreen(PitWallScreen):
         return render.header(self.race, self.p, self.settings, w, self.speed, self.paused, note)
 
     def _focus(self) -> int | None:
-        return self.selected[0] if self.session.crews and self.session.crews[0] else None
+        return self.selected[self.turn] if self.session.crews and self.session.crews[0] else None
 
     def _tower(self, w: int, h: int) -> Text:
         return render.tower(self.race, self.p, w, h, self.session.badges, self._focus())
@@ -164,29 +165,28 @@ class RaceScreen(PitWallScreen):
             return Text("")
         index = cars[slot]
         plan = next((f.plan.describe() for f in self.forecasts.get(index, [])), "")
-        text = render.driver_panel(
+        tag = ""
+        if self.session.two_player:
+            tag = f"{self.session.names[slot]}, next {self.choice[slot].value}"
+        return render.driver_panel(
             self.race,
             self.race.cars[index],
             self.session.badges[index],
             self.p,
             self.settings,
             w,
-            h - (1 if self.session.two_player and h >= 5 else 0),
+            h,
             self.session.two_player or index == self._focus(),
             plan,
+            tag,
         )
-        if self.session.two_player and h >= 5:
-            text.append(f"\n {self.session.names[slot]}: next set ", style=self.p.dim)
-            text.append_text(render.tyre_chip(self.choice[slot], self.p))
-        return text
 
     def _mini_radio(self, w: int, h: int) -> Text:
         return render.radio(self.radio.messages, self.p, w, h, title=False)
 
     def _coach(self, w: int, h: int) -> Text:
         coach = self.session.coach
-        text = Text(coach.text(self) if coach else "", style=f"{self.p.bg} on {self.p.zone}")
-        return text
+        return render.notice(coach.text(self) if coach else "", self.p, w, h)
 
     def _keys(self, w: int, h: int) -> Text:
         p = self.p
@@ -214,10 +214,10 @@ class RaceScreen(PitWallScreen):
             key("V", "view")
             key("ESC", "leave")
         elif self.session.two_player:
-            out.append(" P1", style=f"bold {p.fg}")
-            out.append(" Q car W tyre S box E eng D fuel F order ")
-            out.append("P2", style=f"bold {p.fg}")
-            out.append(" U car I tyre K box O eng L fuel P order")
+            for name, start in (("P1", 0), ("P2", 6)):
+                out.append(f" {name}", style=f"bold {p.fg}")
+                for k, (_, action) in list(SPLIT_KEYS.items())[start : start + 6]:
+                    key(k.upper(), {"compound": "tyre", "engine": "eng"}.get(action, action))
         else:
             key("P", "pit")
             key("E", "engine")
@@ -380,6 +380,7 @@ class RaceScreen(PitWallScreen):
             self._send(car, CommandKind.CANCEL_PIT)
 
     def _split_action(self, player: int, action: str) -> None:
+        self.turn = player
         crew = self.session.crews[player]
         car = self.selected[player]
         state = self.race.cars[car]

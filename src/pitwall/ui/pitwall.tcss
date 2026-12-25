@@ -64,3 +64,6 @@ Input, Input:focus { height: 3; background: $background; border: round $primary;
 Practice Form, QualifyingScreen Form, RaceBriefing Form { width: 1fr; }
 Practice #side-map { width: 1fr; }
 QualifyingScreen #facts { margin-top: 1; }
+#circuit-list { width: 32; }
+#sample { height: 3; margin: 1 1; }
+#page-tabs { height: 1; }

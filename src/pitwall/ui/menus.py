@@ -105,6 +105,21 @@ class MainMenu(PitWallScreen):
             from .career import CareerMenu
 
             app.push_screen(CareerMenu())
+        else:
+            from . import extras
+
+            if key == "tutorial":
+                extras.start_tutorial(self)
+            else:
+                screens = {
+                    "challenge": extras.ChallengeMenu,
+                    "hotseat": extras.HotSeat,
+                    "replays": extras.ReplayMenu,
+                    "stats": extras.Statistics,
+                    "tracks": extras.Circuits,
+                    "settings": extras.SettingsScreen,
+                }
+                app.push_screen(screens[key]())
 
 
 class RaceSetup(PitWallScreen):
@@ -276,6 +291,7 @@ class ReportScreen(PitWallScreen):
     BINDINGS = [
         Binding("left", "page(-1)", "◀ ▶ page"),
         Binding("right,tab", "page(1)", "Next", show=False),
+        Binding("x", "export", "Export CSV + HTML"),
         Binding("escape,enter,q", "close", "Done"),
     ]
 
@@ -311,6 +327,16 @@ class ReportScreen(PitWallScreen):
         self.page = (self.page + step) % len(PAGES)
         self._tabs()
         self.query_one("#sheet", Sheet).show(self._draw)
+
+    def action_export(self) -> None:
+        from ..stats.export import export_race
+
+        try:
+            paths = export_race(self.race)
+        except OSError as exc:
+            self.notify(f"Export failed: {exc}", severity="error")
+            return
+        self.notify(f"Saved {paths[0].name} and {paths[1].name} in {paths[0].parent}", timeout=8)
 
     def action_close(self) -> None:
         self.app.pop_screen()

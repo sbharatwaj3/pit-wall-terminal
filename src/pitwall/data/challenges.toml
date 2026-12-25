@@ -1,0 +1,177 @@
+# Hand-made scenarios. Races start "in motion": gaps, worn tyres and fuel are set up below.
+# goal: "best" = your best car's finish, "both" = your worst car's finish.
+# medals: finishing position needed for gold, silver, bronze.
+
+[[challenges]]
+id = "dark_clouds"
+title = "Dark Clouds"
+brief = "Rain in ten laps and you are on slicks in P8. Everybody can see the clouds. Who blinks first?"
+hint = "The first lap on inters is slow on a dry road. The first lap on slicks in the rain is slower."
+track = "tamarind"
+team = "solenne"
+laps = 24
+seed = 101
+positions = [8, 13]
+compound = "medium"
+wear = 0.35
+field_wear = 0.35
+fronts = [{ start = 880, duration = 1500, peak = 0.75 }]
+goal = "best"
+medals = [6, 8, 10]
+
+[[challenges]]
+id = "last_set"
+title = "Dying Embers"
+brief = "You lead with 16 laps left, on softs that are nearly gone. The pack has fresher rubber and appetite."
+hint = "Falling to the back on new tyres is only bad if there is no time to come back."
+track = "highmoor"
+team = "veloq"
+laps = 16
+seed = 202
+positions = [1, 9]
+compound = "soft"
+wear = 0.62
+field_compound = "medium"
+field_wear = 0.3
+goal = "best"
+medals = [1, 2, 4]
+
+[[challenges]]
+id = "long_way"
+title = "The Long Way Home"
+brief = "P12 on fairly fresh hards. The leaders are on old softs and will have to stop. You might not."
+hint = "Watch the wear figure, not the crowd. 80 percent is where the trouble starts."
+track = "samaar"
+team = "halcyon"
+laps = 21
+seed = 303
+positions = [11, 15]
+compound = "hard"
+wear = 0.0
+field_compound = "soft"
+field_wear = 0.45
+goal = "best"
+medals = [7, 8, 10]
+
+[[challenges]]
+id = "fumes"
+title = "Running on Fumes"
+brief = "Somebody misread the fuel gauge. You are P5 and four laps short of the finish."
+hint = "Fuel save plus conserve mode gets you there. Spend whatever is left at the very end."
+track = "cinder_canyon"
+team = "halcyon"
+laps = 26
+seed = 404
+positions = [5, 10]
+compound = "hard"
+wear = 0.1
+field_compound = "hard"
+field_wear = 0.1
+fuel = 0.85
+goal = "best"
+medals = [3, 5, 8]
+
+[[challenges]]
+id = "drying_line"
+title = "The Drying Line"
+brief = "The rain has stopped and everyone is on inters. The first car on slicks at the right moment wins big."
+hint = "Slicks work once the line is below roughly 12 percent water. The weather page shows each sector."
+track = "loch_verrin"
+team = "kestrel"
+laps = 24
+seed = 505
+positions = [7, 12]
+compound = "inter"
+wear = 0.2
+field_compound = "inter"
+field_wear = 0.25
+fronts = [{ start = -1100, duration = 1250, peak = 0.7 }]
+goal = "best"
+medals = [4, 6, 8]
+
+[[challenges]]
+id = "undercut"
+title = "Undercut Alley"
+brief = "Port Caldera. Nobody passes at Port Caldera. You are sixth in a queue of cars on ageing mediums."
+hint = "Clear road is worth more than fresh rubber here. Stop before they do."
+track = "port_caldera"
+team = "obsidian"
+laps = 26
+seed = 606
+positions = [6, 11]
+compound = "medium"
+wear = 0.5
+field_compound = "medium"
+field_wear = 0.55
+spread = 1.1
+goal = "best"
+medals = [2, 4, 5]
+
+[[challenges]]
+id = "double_stack"
+title = "Double Trouble"
+brief = "Third and fourth, both on tyres that will not last. One pit box. Bring both cars home in the points places that matter."
+hint = "Two cars in one box means one of them waits. Split the stops by a lap."
+track = "isla_perdane"
+team = "corvane"
+laps = 24
+seed = 707
+positions = [3, 4]
+compound = "soft"
+wear = 0.55
+field_compound = "medium"
+field_wear = 0.4
+goal = "both"
+medals = [2, 3, 5]
+
+[[challenges]]
+id = "thunder"
+title = "Thunder at Kesselhorn"
+brief = "A proper storm is climbing the mountain, one sector at a time. Inters will not be enough for long."
+hint = "Above roughly 60 percent water the full wet is the only tyre that floats."
+track = "kesselhorn"
+team = "ironvale"
+laps = 20
+seed = 808
+positions = [10, 14]
+compound = "medium"
+wear = 0.2
+field_wear = 0.2
+fronts = [{ start = 420, duration = 2200, peak = 1.0, lag = [0.0, 40.0, 80.0] }]
+goal = "best"
+medals = [6, 8, 10]
+
+[[challenges]]
+id = "giant"
+title = "Sleeping Giant"
+brief = "The fastest car on the grid, sixteenth after a qualifying disaster. Twenty-eight laps to put it right, on tyres good for twenty."
+hint = "Push while the battery is full, and mind the brakes of the car in front."
+track = "ardenfall"
+team = "corvane"
+laps = 28
+seed = 909
+positions = [16, 18]
+compound = "soft"
+wear = 0.0
+field_compound = "medium"
+field_wear = 0.2
+goal = "best"
+medals = [7, 9, 11]
+
+[[challenges]]
+id = "false_alarm"
+title = "False Alarm"
+brief = "Red blobs on the radar, nervous voices on the radio. But how much rain is that, really?"
+hint = "A light shower costs a couple of seconds a lap. A pit stop costs twenty."
+track = "meridian_park"
+team = "kestrel"
+laps = 22
+seed = 1010
+positions = [10, 16]
+compound = "medium"
+wear = 0.15
+field_wear = 0.2
+rivals = 0.15
+fronts = [{ start = 500, duration = 300, peak = 0.3 }]
+goal = "best"
+medals = [8, 9, 11]

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import textwrap
 from collections.abc import Sequence
 from functools import lru_cache
 
@@ -225,7 +226,15 @@ def track_map(race: Race | None, track: Track, p: Palette, cols: int, rows: int,
                 cells[r][c] |= _DOTS[py % 4][px % 2]
                 if color:
                     colors[r][c] = color
-    glyphs = [[chr(0x2800 + v) if v else " " for v in row] for row in cells]
+    if p.symbols:  # zones and flagged sectors get a shape as well as a colour
+        shape = "≈" if flag_color or any(yellow) else "="
+        marked = {(r, c) for r in range(rows) for c in range(cols) if cells[r][c] and colors[r][c] != p.track}
+    else:
+        shape, marked = "", set()
+    glyphs = [
+        [shape if (r, c) in marked else chr(0x2800 + v) if v else " " for c, v in enumerate(row)]
+        for r, row in enumerate(cells)
+    ]
     styles = [[Style(color=c) for c in row] for row in colors]
     fx, fy = dots[0]
     if fy // 4 + 1 < rows:
@@ -245,7 +254,9 @@ def track_map(race: Race | None, track: Track, p: Palette, cols: int, rows: int,
                 glyphs[r][c] = mine[i]
                 styles[r][c] = Style(color=p.bg, bgcolor=p.accent, bold=True)
             else:
-                glyphs[r][c] = "1" if i == order[0] else "●"
+                place = order.index(i) + 1
+                number = str(place) if place <= 9 else "o"
+                glyphs[r][c] = number if p.symbols or place == 1 else "●"
                 styles[r][c] = Style(color=car.entry.color, bold=True)
     out = Text(no_wrap=True)
     for r in range(rows):
@@ -274,7 +285,16 @@ def _temp_state(car: Car) -> str:
 
 
 def driver_panel(
-    race: Race, car: Car, badge: str, p: Palette, s: Settings, width: int, height: int, selected: bool, plan: str = ""
+    race: Race,
+    car: Car,
+    badge: str,
+    p: Palette,
+    s: Settings,
+    width: int,
+    height: int,
+    selected: bool,
+    plan: str = "",
+    tag: str = "",
 ) -> Text:
     """Everything about one of your cars. Needs 4 lines, uses more when it has them."""
     order = race.ranking()
@@ -289,7 +309,7 @@ def driver_panel(
     name = car.entry.driver if width >= 40 else car.entry.code
     title.append(f" {badge} {name}  P{pos} {arrow}")
     state = _car_note(race, car)
-    tail = state or ("AUTO" if car.index in race.auto else "")
+    tail = state or ("AUTO" if car.index in race.auto else tag)
     if car.pit_request is not None:
         tail = f"BOX→{SPECS[car.pit_request].letter}"
     title.append(" " * max(1, width - title.cell_len - len(tail) - 1) + tail + " ")
@@ -356,6 +376,13 @@ def driver_panel(
     if height >= 9 and plan:
         lines.append(Text(f" Plan: {plan}", style=p.accent))
     return _stack(lines, width, height)
+
+
+def notice(text: str, p: Palette, width: int, height: int) -> Text:
+    """Word-wrapped message on a solid block of colour."""
+    lines = [line for part in text.split("\n") for line in (textwrap.wrap(part, max(8, width - 2)) or [""])]
+    lines = [*lines, *[""] * height][:height]
+    return Text("\n".join(f" {line}".ljust(width) for line in lines), style=f"{p.bg} on {p.zone}", no_wrap=True)
 
 
 def _stack(lines: list[Text], width: int, height: int) -> Text:

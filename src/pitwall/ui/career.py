@@ -262,7 +262,7 @@ PAGES: dict[str, Callable[[Career, Palette, int], Text]] = {
 class Headquarters(PitWallScreen):
     """The hub between races."""
 
-    BINDINGS = [Binding("escape", "leave", "Save and exit")]
+    BINDINGS = [Binding("escape", "leave", "Save and exit"), Binding("x", "export", "Export standings")]
 
     def __init__(self, career: Career) -> None:
         super().__init__()
@@ -319,6 +319,16 @@ class Headquarters(PitWallScreen):
             save_career(self.career)
         except OSError as exc:
             self.notify(f"Career not saved: {exc}", severity="error")
+
+    def action_export(self) -> None:
+        from ..stats.export import export_standings
+
+        try:
+            paths = export_standings(self.career)
+        except OSError as exc:
+            self.notify(f"Export failed: {exc}", severity="error")
+            return
+        self.notify(f"Saved {paths[0].name} and {paths[1].name} in {paths[0].parent}", timeout=8)
 
     def action_leave(self) -> None:
         self.store()

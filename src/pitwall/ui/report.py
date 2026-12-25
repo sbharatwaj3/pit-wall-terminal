@@ -20,12 +20,16 @@ def _heading(text: str, p: Palette, width: int) -> Text:
     return Text().append(fit(f" {text}", width) + "\n", style=f"bold {p.fg} on {p.panel}")
 
 
+def _ink(p: Palette, mine: bool, color: str) -> str:
+    return f"bold {p.accent}" if mine else color
+
+
 def results(race: Race, p: Palette, width: int, mine: set[int]) -> Text:
     out = _heading("POS CAR  DRIVER                GRID STOP TIME/GAP       BEST      PTS", p, width)
     for r in race.classification():
         style = f"{p.fg} on {p.select}" if r.car in mine else p.fg
         row = Text(style=style)
-        row.append(f" {r.position:>2} ", style="bold")
+        row.append(f"{'►' if r.car in mine else ' '}{r.position:>2} ", style="bold")
         row.append("▌", style=r.color)
         row.append(f"{r.code}  {fit(r.driver, 21)} {r.grid:>3}  {r.stops:>3}  ")
         row.append(fit(r.gap if r.status == "Finished" else r.status, 13), style="" if r.time else p.dim)
@@ -63,11 +67,11 @@ def lap_chart(race: Race, p: Palette, width: int, mine: set[int]) -> Text:
     out = _heading(f"LAP CHART   grid → lap {laps}   (your cars in the accent colour)", p, width)
     for y in range(n):
         start = race.cars[y]
-        out.append(f"{start.entry.code} ", style=f"bold {p.accent}" if y in mine else start.entry.color)
+        out.append(f"{start.entry.code}{'►' if y in mine else ' '}", style=_ink(p, y in mine, start.entry.color))
         for x in range(cols):
             out.append(chr(0x2800 + bits[y][x]) if bits[y][x] else " ", style=ink[y][x])
         end = final[y + 1]
-        out.append(f" {y + 1:>2} {end.code}", style=f"bold {p.accent}" if end.car in mine else end.color)
+        out.append(f"{'►' if end.car in mine else ' '}{y + 1:>2} {end.code}", style=_ink(p, end.car in mine, end.color))
         out.append("\n")
     return out
 
@@ -94,7 +98,7 @@ def strategies(race: Race, p: Palette, width: int, mine: set[int]) -> Text:
             if fresh:
                 out.append(SPECS[compound].letter, style=f"bold {p.bg} on {color}")
             else:
-                out.append("▇", style=color)
+                out.append(SPECS[compound].letter.lower() if p.symbols else "▇", style=color)
             previous = compound
         out.append(f"  {r.stops} st" if r.status == "Finished" else "  OUT", style=p.dim)
         out.append("\n")

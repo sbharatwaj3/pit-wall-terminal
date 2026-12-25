@@ -75,15 +75,18 @@ def snapshot(race: Race, tyre_bias: dict[Compound, float] | None = None) -> Snap
         rain = p.chance * p.intensity
         w = min(1.0, max(0.0, w + lap_min * 60 * (0.0055 * rain * (1.05 - w) - 0.0011 * (1 - min(1.0, 2 * rain)))))
         water.append(w)
+    first_wet = next((lap for lap, level in enumerate(water) if level > 0.12), 999)
     cars = []
     for c in race.cars:
         if not c.active:
             continue
         laps_down = (lead.count - c.count) // N_SEGS
         tyre = TyreSet(c.tyre.compound, c.tyre.wear, c.tyre.temp, c.tyre.grain, c.tyre.laps)
-        plan = (
-            [(max(0, lap - c.lap), comp) for lap, comp in race.strategists[c.index].plan] if race.is_ai(c.index) else []
-        )
+        plan = []
+        if race.is_ai(c.index):
+            stops = [(max(0, lap - c.lap), comp) for lap, comp in race.strategists[c.index].plan]
+            # nobody makes a routine stop when rain is about to force another one
+            plan = [s for s in stops if s[0] < first_wet - 8]
         cars.append(
             CarSnap(
                 index=c.index,

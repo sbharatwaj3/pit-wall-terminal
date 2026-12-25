@@ -7,7 +7,9 @@ from enum import StrEnum
 
 SECONDS_PER_KG = 0.030  # lap time cost of carrying one kilogram
 KG_PER_KM = 0.335  # reference burn at standard modes
-RESERVE = 1.012  # teams start marginally over the reference requirement
+RESERVE = 1.03  # teams start slightly over the reference requirement
+VAPOUR = 0.35  # laps a car can limp on after the gauge reads zero
+VAPOUR_LOSS = 7.0  # s/lap lost while limping
 
 
 class EngineMode(StrEnum):

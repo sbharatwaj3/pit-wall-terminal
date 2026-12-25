@@ -319,6 +319,8 @@ class Race:
             load = 1.0
             loss = tyre.pace_loss() + SECONDS_PER_KG * car.fuel + engine.pace + fuel_mode.pace + car.damage
             loss += car.lap_noise
+            if car.fuel < 0.0:
+                loss += fuel_model.VAPOUR_LOSS
             if instruction is Instruction.PUSH:
                 loss -= 0.30
                 load = 1.08
@@ -516,7 +518,7 @@ class Race:
         total = (mech + error + limits + puncture) * share
         u = car.rng.random()
         if u >= total:
-            if car.fuel <= 0.0:
+            if car.fuel < -fuel_model.VAPOUR * fuel_model.lap_burn(self.track.spec.length_km):
                 self._retire(car, t, EventKind.NO_FUEL, "out of fuel")
             elif tyre.wear > 0.86 and not car.cliff_called:
                 car.cliff_called = True
@@ -799,7 +801,7 @@ class Race:
         """Time between two cars at the last boundary both have crossed. Never negative."""
         n = min(len(ahead.times), len(behind.times))
         if n == 0:
-            return abs(behind.enter - ahead.enter)
+            return max(0.0, behind.lap_start - ahead.lap_start)  # still on the way to the first boundary
         return max(0.0, behind.times[n - 1] - ahead.times[n - 1])
 
     def gaps(self) -> list[tuple[int, float, float]]:

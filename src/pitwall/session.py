@@ -47,6 +47,7 @@ class RaceSession:
     replay: ReplayPlayer | None = None
     on_done: Callable[[Race], None] | None = None  # called once when the player leaves a finished race
     note: str = ""
+    speed: int | None = None  # starting speed; None = the player's setting
 
     @classmethod
     def from_config(cls, config: RaceConfig, crews: list[list[int]] | None = None) -> RaceSession:
